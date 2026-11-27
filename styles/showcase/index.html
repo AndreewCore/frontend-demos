@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Design reached from inicio (/): kept out of search results so visitors land on inicio. -->
+  <meta name="robots" content="noindex, follow" />
+  <title data-t="titulo.inicio" data-v-diseno="@disenos.showcase">AndreewCodes · Showcase</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="../../assets/fonts/bricolage-grotesque/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/fonts/bricolage-grotesque.css" />
+  <link rel="stylesheet" href="../../assets/fonts/ibm-plex-mono.css" />
+  <link rel="stylesheet" href="../comun/rueda.css?v=7" />
+  <link rel="stylesheet" href="../comun/marca.css?v=1" />
+  <link rel="stylesheet" href="../comun/preferencias.css?v=4" />
+  <link rel="stylesheet" href="../comun/cinta.css?v=8" />
+  <link rel="stylesheet" href="estilo.css?v=12" />
+  <script src="../comun/textos.js?v=4"></script>
+  <script src="../comun/preferencias.js?v=5"></script>
+  <script src="../comun/marca.js?v=3"></script>
+</head>
+<body class="" data-raiz="../">
+
+<header class="top over">
+  <a class="marca-ac" data-marca href="../../index.html?d=showcase" aria-label="Elegir otro diseño" title="Elegir otro diseño" data-ta="aria-label:marca.elegir; title:marca.elegir"></a>
+  <div data-prefs></div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <!-- The video is the design wheel's own code scrolling in a loop
+         (media/codigo.mp4); it fades out to the left so the text sits on a
+         flat background. -->
+    <div class="hero-bg" aria-hidden="true">
+      <video aria-hidden="true" poster="media/codigo-poster.jpg" autoplay muted loop playsinline preload="none" data-perezoso><source data-src="media/codigo.mp4" type="video/mp4" /></video>
+    </div>
+    <div class="hero-in">
+      <div class="hero-copy" data-cascada>
+        <p class="eyebrow" data-t="perfil.portafolio_dev">Portafolio de desarrollo</p>
+        <h1 class="lockup">ANDREEW<br />CODES<b>.</b></h1>
+        <p class="lede" data-t="perfil.lede">Desarrollo web, apps y automatización. Estudiante de Ing. en Computación. Domótica, diseño de software y colaboración.</p>
+        <div class="hero-cta">
+          <a class="btn-solid" href="#proyectos" data-t="proyectos.ver">Ver proyectos</a>
+          <a class="btn-ghost" href="https://github.com/AndreewCore" rel="noopener">GitHub ↗</a>
+        </div>
+        <ul class="hero-perks">
+          <li><b><span class="punto" aria-hidden="true"></span><span data-t="estado.disponible">Disponible</span></b><span data-t="estado.para_remoto">para trabajo remoto</span></li>
+          <li><b>GMT-5</b><span data-t="datos.zona_horaria">Zona horaria</span></li>
+          <li><b data-t="datos.busca_valor">Prácticas · 2027</b><span data-t="datos.busco">lo que busco</span></li>
+        </ul>
+      </div>
+    </div>
+    <a class="bajar" href="#proyectos" data-t="showcase.desliza">Desliza</a>
+  </section>
+
+  <section class="band" aria-label="En resumen" data-ta="aria-label:datos.en_resumen">
+    <ol>
+      <li><b class="n">5</b><span data-t="nav.proyectos">Proyectos</span></li>
+      <li><b class="n">3</b><span data-t="proyectos.con_demo">Con demo en vivo</span></li>
+      <li><b class="n">17</b><span data-t="stack.lenguajes_herramientas">Lenguajes y herramientas</span></li>
+      <li><b class="n" data-t="datos.ingles_valor">Fluido</b><span data-t="datos.ingles">Inglés</span></li>
+    </ol>
+  </section>
+
+  <section class="proyectos" id="proyectos">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-t="showcase.indice" data-v-n="01" data-v-seccion="@stack.trabajo">01 · Trabajo</p><h2 data-t="proyectos.destacados">Proyectos destacados</h2></div>
+      <a class="ver-mas" href="proyectos/index.html"><span data-t="proyectos.ver_todos">Ver todos los proyectos</span> <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="ph">
+          <div class="ventana" aria-hidden="true"><i></i><i></i><i></i><span>food-gestor-mu.vercel.app</span></div>
+          <div class="pantalla"><video poster="../../assets/demos/foodgestor-poster.jpg?v=3" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de FoodGestor: panel de inicio con alertas de lotes caducados, registro de un desperdicio, listado de productos con su stock, historial de movimientos, reportes, catálogos y cambio de idioma" data-ta="aria-label:proyectos.foodgestor.demo"><source data-src="../../assets/demos/foodgestor.webm?v=3" type="video/webm" /><source data-src="../../assets/demos/foodgestor.mp4?v=3" type="video/mp4" /></video></div>
+        </div>
+        <div class="body">
+          <div class="titulo"><h3>FoodGestor</h3><span class="estado" data-t="estado.en_vivo">En vivo</span></div>
+          <p data-t="proyectos.foodgestor.desc">Sistema de control de inventario de alimentos para un restaurante mediano, con acceso por roles e ingreso en dos pasos.</p>
+          <div class="meta"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Django</span><span>React Native</span><span>SQL</span></div>
+          <div class="botones"><a class="cta-btn" href="https://food-gestor-mu.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph">
+          <div class="ventana" aria-hidden="true"><i></i><i></i><i></i><span>dota-stats-cap.vercel.app</span></div>
+          <div class="pantalla"><video poster="../../assets/demos/dota-stats-poster.jpg" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de Dota 2 Stats: perfil con porcentaje de victorias, promedios de carrera, héroes más jugados y partidas recientes, y la comparación lado a lado con otro jugador" data-ta="aria-label:proyectos.dota.demo"><source data-src="../../assets/demos/dota-stats.webm" type="video/webm" /><source data-src="../../assets/demos/dota-stats.mp4" type="video/mp4" /></video></div>
+        </div>
+        <div class="body">
+          <div class="titulo"><h3>Dota 2 Stats</h3><span class="estado" data-t="estado.en_vivo">En vivo</span></div>
+          <p data-t="proyectos.dota.desc">Aplicación web y nativa para consultar estadísticas de Dota 2 mediante Steam ID vía OpenDota API.</p>
+          <div class="meta"><span>Rust</span><span>HTML</span></div>
+          <div class="botones"><a class="cta-btn" href="https://dota-stats-cap.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a><a class="cta-btn ghost" href="https://github.com/AndreewCore/Dota-Stats-CLI-APP" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sobre" id="stack">
+    <div class="sobre-in">
+      <div class="sec-head"><div><p class="eyebrow" data-t="showcase.indice" data-v-n="02" data-v-seccion="@stack.herramientas">02 · Herramientas</p><h2>Stack</h2></div></div>
+      <div class="sobre-cards">
+        <article class="cinta-card">
+          <div class="caja-head"><h3 data-t="stack.lenguajes_herramientas">Lenguajes y herramientas</h3></div>
+          <div class="cinta" data-cinta aria-label="Lenguajes y herramientas" data-ta="aria-label:stack.lenguajes_herramientas">
+            <div class="cinta__fila"><ul class="cinta__pista" data-bucle="lenguajes" aria-label="Lenguajes" data-ta="aria-label:stack.lenguajes"></ul></div>
+            <div class="cinta__fila cinta__fila--inversa"><ul class="cinta__pista" data-bucle="herramientas" aria-label="Herramientas" data-ta="aria-label:stack.herramientas"></ul></div>
+          </div>
+          <script src="../comun/cinta.js?v=8"></script>
+        </article>
+        <a class="gh" href="https://github.com/AndreewCore" rel="noopener">
+          <div class="caja-head"><h3 data-t="github.actividad">Actividad en GitHub</h3><span>@AndreewCore ↗</span></div>
+          <div class="gh-chart"><img class="ghchart" src="https://ghchart.rshah.org/3d4dff/AndreewCore" alt="Calendario de contribuciones de GitHub de AndreewCore" loading="lazy" data-ta="alt:github.alt" /></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final" id="contacto">
+    <div class="cta-caja">
+      <div>
+        <p class="eyebrow" data-t="showcase.indice" data-v-n="03" data-v-seccion="@nav.contacto">03 · Contacto</p>
+        <h2><span data-t="contacto.hablamos">¿Hablamos?</span><b>.</b></h2>
+        <p data-t="contacto.pitch">¿Buscas a alguien para prácticas o un proyecto de desarrollo web, apps o automatización? Escríbeme y conversamos.</p>
+      </div>
+      <div class="cta-acciones">
+        <a class="btn-solid" href="mailto:inquires@andreewcodes.dev" data-t="contacto.escribir">Escribir correo</a>
+        <button class="btn-ghost copiar" type="button" data-copiar="inquires@andreewcodes.dev" data-t="contacto.copiar">Copiar correo</button>
+        <span class="correo">inquires@andreewcodes.dev</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><b>ANDREEW <em>CODES</em></b> · © 2026</div>
+    <nav aria-label="Enlaces" data-ta="aria-label:datos.enlaces">
+      <a href="https://github.com/AndreewCore" rel="noopener">GitHub</a>
+      <a href="mailto:inquires@andreewcodes.dev" data-t="contacto.correo">Correo</a>
+      <a href="#inicio"><span data-t="showcase.arriba">Arriba</span> <span aria-hidden="true">↑</span></a>
+    </nav>
+  </div>
+</footer>
+
+<nav class="rueda" data-rueda><div class="rueda__pista"></div></nav>
+<script src="../comun/opciones.js?v=15"></script>
+<script src="../comun/rueda.js?v=10"></script>
+<script src="escaparate.js?v=7"></script>
+  <script src="../comun/videos.js?v=3"></script>
+</body>
+</html>

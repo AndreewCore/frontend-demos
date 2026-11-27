@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Design reached from inicio (/): kept out of search results so visitors land on inicio. -->
+  <meta name="robots" content="noindex, follow" />
+  <title data-t="titulo.inicio" data-v-diseno="@disenos.stars">AndreewCodes · Estrellas</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="../../assets/fonts/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/fonts/unbounded/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/fonts/jetbrains-mono/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/fonts/unbounded.css" />
+  <link rel="stylesheet" href="../../assets/fonts/manrope.css" />
+  <link rel="stylesheet" href="../../assets/fonts/jetbrains-mono.css" />
+  <link rel="stylesheet" href="../comun/rueda.css?v=7" />
+  <link rel="stylesheet" href="../comun/marca.css?v=1" />
+  <link rel="stylesheet" href="../comun/preferencias.css?v=4" />
+  <link rel="stylesheet" href="../comun/cinta.css?v=8" />
+  <link rel="stylesheet" href="estilo.css?v=12" />
+  <script src="../comun/textos.js?v=4"></script>
+  <script src="../comun/preferencias.js?v=5"></script>
+  <script src="../comun/marca.js?v=3"></script>
+</head>
+<body data-raiz="../">
+
+<header class="top">
+  <div class="barra">
+    <a class="marca-ac" data-marca href="../../index.html?d=stars" aria-label="Elegir otro diseño" title="Elegir otro diseño" data-ta="aria-label:marca.elegir; title:marca.elegir"></a>
+    <nav class="secciones" aria-label="Secciones" data-ta="aria-label:nav.secciones"><a class="on" href="index.html" aria-current="page" data-t="nav.inicio">Inicio</a><a href="proyectos/index.html" data-t="nav.proyectos">Proyectos</a><a href="contacto/index.html" data-t="nav.contacto">Contacto</a></nav><div data-prefs></div>
+  </div>
+</header>
+
+<main>
+  <!-- Tunnel: each .capa is a section at a different depth; profundidad.js
+       brings them closer with the scroll. In the DOM they stay in reading order. -->
+  <section class="tunel" data-escena>
+    <div class="fijo">
+      <div class="nebulosa" aria-hidden="true"></div>
+      <div class="estrellas" aria-hidden="true"></div>
+      <div class="suelo" aria-hidden="true"></div>
+
+      <!-- HERO -->
+      <div class="capa" data-nombre="Inicio" data-ta="data-nombre:nav.inicio">
+        <div class="caja hero" data-capa="01 · Inicio" data-ta="data-capa:stars.capa" data-v-num="01" data-v-seccion="@nav.inicio">
+          <h1>Andreew<br /><span>Codes</span></h1>
+          <p class="lede" data-t="perfil.lede">Desarrollo web, apps y automatización. Estudiante de Ing. en Computación. Domótica, diseño de software y colaboración.</p>
+          <div class="remoto" role="group" aria-label="Disponibilidad para trabajo remoto" data-ta="aria-label:estado.disponibilidad_aria">
+            <span class="etiqueta" data-t="estado.listo_remoto">Listo para remoto</span>
+            <ul class="chips">
+              <li class="on" data-t="estado.remoto">Disponible para remoto</li><li>GMT-5</li><li data-t="datos.ingles_fluido">Inglés fluido</li>
+              <li data-t="datos.buscando">Buscando prácticas · 2027</li><li data-t="perfil.carrera">Ing. en Computación</li>
+            </ul>
+          </div>
+          <div class="acciones">
+            <a class="btn" href="mailto:inquires@andreewcodes.dev" data-t="contacto.cta">Contáctame</a>
+            <a class="enlace" href="https://github.com/AndreewCore" rel="noopener">GitHub →</a>
+          </div>
+          <p class="pista" aria-hidden="true"><span data-t="stars.desliza">Desliza para avanzar</span> <span aria-hidden="true">↓</span></p>
+        </div>
+      </div>
+
+      <!-- STACK -->
+      <div class="capa" data-nombre="Stack">
+        <div class="caja" data-capa="02 · STACK" data-ta="data-capa:stars.capa" data-v-num="02" data-v-seccion="STACK">
+          <h2>Stack</h2>
+          <div class="cinta" data-cinta aria-label="Lenguajes y herramientas" data-ta="aria-label:stack.lenguajes_herramientas">
+            <div class="cinta__fila"><ul class="cinta__pista" data-bucle="lenguajes" aria-label="Lenguajes" data-ta="aria-label:stack.lenguajes"></ul></div>
+            <div class="cinta__fila cinta__fila--inversa"><ul class="cinta__pista" data-bucle="herramientas" aria-label="Herramientas" data-ta="aria-label:stack.herramientas"></ul></div>
+          </div>
+          <script src="../comun/cinta.js?v=8"></script>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="capa" data-nombre="FoodGestor">
+        <article class="caja proyecto" data-capa="03 · Proyecto 01 / 02" data-ta="data-capa:proyectos.marca" data-v-num="03" data-v-i="01" data-v-total="02">
+          <div class="media">
+            <video poster="../../assets/demos/foodgestor-poster.jpg?v=3" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de FoodGestor: panel de inicio con alertas de lotes caducados, registro de un desperdicio, listado de productos con su stock, historial de movimientos, reportes, catálogos y cambio de idioma" data-ta="aria-label:proyectos.foodgestor.demo"><source data-src="../../assets/demos/foodgestor.webm?v=3" type="video/webm" /><source data-src="../../assets/demos/foodgestor.mp4?v=3" type="video/mp4" /></video>
+          </div>
+          <div class="texto">
+            <h2>FoodGestor</h2>
+            <p data-t="proyectos.foodgestor.desc">Sistema de control de inventario de alimentos para un restaurante mediano, con acceso por roles e ingreso en dos pasos.</p>
+            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Django</li><li>React Native</li><li>SQL</li></ul>
+            <div class="acciones">
+              <a class="btn" href="https://food-gestor-mu.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="capa" data-nombre="Dota 2 Stats">
+        <article class="caja proyecto" data-capa="04 · Proyecto 02 / 02" data-ta="data-capa:proyectos.marca" data-v-num="04" data-v-i="02" data-v-total="02">
+          <div class="media">
+            <video poster="../../assets/demos/dota-stats-poster.jpg" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de Dota 2 Stats: perfil con porcentaje de victorias, promedios de carrera, héroes más jugados y partidas recientes, y la comparación lado a lado con otro jugador" data-ta="aria-label:proyectos.dota.demo"><source data-src="../../assets/demos/dota-stats.webm" type="video/webm" /><source data-src="../../assets/demos/dota-stats.mp4" type="video/mp4" /></video>
+          </div>
+          <div class="texto">
+            <h2>Dota 2 Stats</h2>
+            <p data-t="proyectos.dota.desc">Aplicación web y nativa para consultar estadísticas de Dota 2 mediante Steam ID vía OpenDota API.</p>
+            <ul class="tags"><li>Rust</li><li>HTML</li></ul>
+            <div class="acciones">
+              <a class="btn" href="https://dota-stats-cap.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a>
+              <a class="enlace" href="https://github.com/AndreewCore/Dota-Stats-CLI-APP" rel="noopener">GitHub →</a>
+            </div>
+            <a class="enlace todos" href="proyectos/index.html"><span data-t="proyectos.ver_todos">Ver todos los proyectos</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- GITHUB ACTIVITY -->
+      <div class="capa" data-nombre="GitHub">
+        <div class="caja" data-capa="05 · GITHUB" data-ta="data-capa:stars.capa" data-v-num="05" data-v-seccion="GITHUB">
+          <h2 data-t="github.actividad">Actividad en GitHub</h2>
+          <a class="grafica" href="https://github.com/AndreewCore" rel="noopener" aria-label="Ver el perfil de GitHub de AndreewCodes" data-ta="aria-label:github.ver_perfil">
+            <img src="https://ghchart.rshah.org/4f8cff/AndreewCore" alt="Calendario de contribuciones de GitHub de AndreewCore" loading="lazy" data-ta="alt:github.alt" />
+          </a>
+          <p class="nota" data-t="github.nota">Calendario de Contribuciones en Vivo</p>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="capa" data-nombre="Contacto" data-ta="data-nombre:nav.contacto">
+        <div class="caja contacto" data-capa="06 · Contacto" data-ta="data-capa:stars.capa" data-v-num="06" data-v-seccion="@nav.contacto">
+          <h2 data-t="nav.contacto">Contacto</h2>
+          <p data-t="contacto.pitch">¿Buscas a alguien para prácticas o un proyecto de desarrollo web, apps o automatización? Escríbeme y conversamos.</p>
+          <a class="btn btn-lg" href="mailto:inquires@andreewcodes.dev">inquires@andreewcodes.dev</a>
+          <ul class="chips" aria-label="Disponibilidad para trabajo remoto" data-ta="aria-label:estado.disponibilidad_aria">
+            <li class="on" data-t="estado.remoto">Disponible para remoto</li><li>GMT-5</li><li data-t="datos.ingles_fluido">Inglés fluido</li>
+          </ul>
+          <a class="enlace" href="https://github.com/AndreewCore" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="hud" aria-hidden="true">
+        <span class="hud-num">01 / 06</span>
+        <span class="hud-nombre" data-t="nav.inicio">Inicio</span>
+      </div>
+      <div class="medidor" aria-hidden="true"><i></i></div>
+      <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 AndreewCodes</span>
+  <span data-t="estado.remoto_zona">Disponible para remoto · GMT-5</span>
+</footer>
+
+<nav class="rueda" data-rueda><div class="rueda__pista"></div></nav>
+<script src="../comun/opciones.js?v=15"></script>
+<script src="../comun/rueda.js?v=10"></script>
+<script src="../comun/avance.js?v=3"></script>
+<script src="profundidad.js?v=4"></script>
+<script src="espacio.js?v=4"></script>
+  <script src="../comun/videos.js?v=3"></script>
+</body>
+</html>

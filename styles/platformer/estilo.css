@@ -1,0 +1,274 @@
+/* K · Carril — a pixel-art platformer level: vertical scroll moves the level
+   to the right. Sky, a continuous block floor, hills and clouds in parallax
+   layers (carril.js), and the castle with its guard at the end.
+   Sprites are SVG symbols injected by carril.js; their colors come from these
+   tokens, so the dark theme (underground level) only changes variables. */
+
+/* Pixelify Sans' "5" reads as an S or an 8 at small sizes ("GMT-5"): only that
+   character comes from Press Start 2P, scaled down to sit with Pixelify. */
+@font-face {
+  font-family: "Carril 5";
+  src: url(../../assets/fonts/press-start-2p/press-start-2p-latin-400.woff2) format("woff2");
+  unicode-range: U+0035;
+  size-adjust: 64%;
+  font-display: swap;
+}
+:root {
+  --cielo: #5c94fc; --ladrillo: #c84c0c; --ladrillo-claro: #fcbcb0; --negro: #000;
+  --colina: #00a800; --colina-osc: #005800; --arbusto: #80d010;
+  --tubo: #00a800; --tubo-claro: #b8f818; --tubo-osc: #005800;
+  --bloque: #fc9838; --bloque-osc: #9a3a00; --nube: #fff; --nube-sombra: #3cbcfc;
+  --texto: #fff; --panel: #000; --panel-borde: #fff; --acento: #fc9838;
+  --head-h: 72px; --suelo: 64px;
+  --titulo: "Press Start 2P", ui-monospace, monospace;
+  --cuerpo: "Carril 5", "Pixelify Sans", system-ui, sans-serif;
+  color-scheme: light;
+  /* NES palette greys: the same in both themes. */
+  --blanco: #fff; --gris-texto: #e8e8e8; --gris-nota: #bdbdbd; --gris-boton: #c8c8c8; --gris-rueda: #9a9a9a;
+  --gris-linea: #333; --gris-raya: #555; --vacio: #111; --vacio-a: #1a1a1a; --vacio-b: #262626; --bloque-medio: #c86c1c;
+}
+/* Dark: the underground level. Black background, teal bricks; the clouds go
+   dark because there's no sky underground. */
+:root[data-theme="dark"] {
+  --cielo: #000; --ladrillo: #0c6e9c; --ladrillo-claro: #7ed6f2;
+  --colina: #0a4656; --colina-osc: #04262f; --arbusto: #0f7f8c;
+  --nube: #0d1a24; --nube-sombra: #0d1a24; --panel-borde: #7ed6f2;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cielo); color: var(--texto); font-family: var(--cuerpo); line-height: 1.45; }
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.sprites { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- Header: black bar with logo, sections and the wheel ---------- */
+.top {
+  position: sticky; top: 0; z-index: 30; height: var(--head-h);
+  display: flex; flex-direction: column; justify-content: center; padding: 0 24px;
+  background: var(--negro); border-bottom: 4px solid var(--ladrillo);
+}
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 48px; }
+.barra .marca-ac { --marca-tam: 38px; }
+.secciones { display: flex; gap: 4px; margin-left: auto; }
+.secciones a { font: 600 14px var(--cuerpo); text-decoration: none; color: var(--blanco); padding: 6px 12px; border: 2px solid transparent; }
+.secciones a:hover { border-color: var(--blanco); }
+.secciones a.on { background: var(--blanco); color: var(--negro); }
+.barra [data-prefs] { --p-radius: 0; --p-fg: var(--blanco); --p-line: var(--blanco); --p-hover-bg: var(--acento); --p-hover-fg: var(--negro); --p-font: var(--titulo); }
+.barra .prefs__btn { border-width: 2px; font-size: 10px; }
+[data-rueda] {
+  --r-bg: var(--negro); --r-fg: var(--blanco); --r-muted: var(--gris-rueda); --r-acc: var(--acento); --r-line: var(--ladrillo); --r-border: 4px;
+  --r-radius: 0; --r-font: var(--cuerpo); --r-size: 13px; --r-btn-bg: var(--blanco); --r-btn-fg: var(--negro); --r-btn-radius: 0;
+}
+
+/* ---------- Scene ---------- */
+/* carril.js sets the height so 1px of vertical scroll is 1px of progress. */
+/* --p changes on every scroll frame: if it were inherited, every change would
+   recompute the style of the whole level. Nothing below reads it; carril.js moves the progress bar. */
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+.carril { height: 400vh; }
+.fijo {
+  position: sticky; top: var(--head-h);
+  height: calc(100vh - var(--head-h)); height: calc(100svh - var(--head-h));
+  overflow: hidden; background: var(--cielo);
+}
+/* Far layers (clouds, hills): carril.js moves them slower than the track. */
+.lejos { position: absolute; left: 0; top: 0; bottom: 0; will-change: transform; pointer-events: none; }
+.lejos svg { position: absolute; }
+.lejos .nube { width: 128px; height: 48px; }
+.lejos .colina { bottom: var(--suelo); }
+.lejos .colina.grande { width: 240px; height: 108px; }
+.lejos .colina.chica { width: 144px; height: 64px; }
+
+.pista { position: relative; height: 100%; display: flex; width: max-content; will-change: transform; }
+/* Block floor: two 32px rows running along the whole track with no seams. */
+.pista::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--suelo); z-index: 0;
+  background:
+    linear-gradient(var(--ladrillo-claro) 0 3px, transparent 3px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--ladrillo-claro) 0 3px, transparent 3px) 0 0 / 32px 32px,
+    linear-gradient(transparent 29px, var(--negro) 29px) 0 0 / 32px 32px,
+    linear-gradient(90deg, transparent 29px, var(--negro) 29px) 0 0 / 32px 32px,
+    linear-gradient(transparent 14px, var(--negro) 14px 17px, transparent 17px) 0 0 / 32px 32px,
+    var(--ladrillo);
+}
+
+.cuadro {
+  position: relative; z-index: 1; flex: none; height: 100%; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px;
+  padding: 76px 5vw calc(var(--suelo) + 28px);
+}
+/* Level scenery: blocks, pipes, bushes. Not read and not clickable. */
+.d { position: absolute; z-index: -1; pointer-events: none; shape-rendering: crispEdges; }
+.en-suelo { bottom: var(--suelo); }
+.en-aire { bottom: calc(var(--suelo) + var(--alto, 140px)); }
+.d.q, .d.ladrillo, .d.duro { width: 44px; height: 44px; }
+.d.moneda { width: 22px; height: 38px; }
+.d.arbusto { width: 144px; height: 48px; }
+.fila { display: flex; }
+.fila svg { width: 44px; height: 44px; display: block; }
+
+/* "?" block: blinks like the original (the color changes in steps). */
+.q { color: var(--bloque); animation: destello 1.4s steps(1) infinite; }
+@keyframes destello { 0%, 60% { color: var(--bloque); } 70% { color: var(--bloque-medio); } 80% { color: var(--bloque-osc); } 90% { color: var(--bloque-medio); } }
+/* The "?" blocks do take clicks (carril.js makes them jump); the rest of the scenery doesn't. */
+svg.q { pointer-events: auto; cursor: pointer; }
+.q.golpe { animation: golpe .3s steps(6), destello 1.4s steps(1) infinite; }
+@keyframes golpe { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
+/* Coin popping out of the block: rises, spins and fades. */
+.salto { position: fixed; z-index: 40; width: 22px; height: 38px; pointer-events: none; animation: salto .6s cubic-bezier(.2, .8, .4, 1) forwards; }
+.salto svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+@keyframes salto { 0% { transform: translateY(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-96px); opacity: 0; } }
+.moneda { animation: gira .9s steps(4) infinite; transform-origin: center; }
+@keyframes gira { 0% { transform: scaleX(1); } 25% { transform: scaleX(.6); } 50% { transform: scaleX(.15); } 75% { transform: scaleX(.6); } }
+
+/* Pipe: mouth and body with a highlight on the left and shadow on the right. */
+.tubo { width: 92px; height: var(--alto, 120px); }
+.tubo::before, .tubo::after { content: ""; position: absolute; border: 4px solid var(--negro); background: linear-gradient(90deg, var(--tubo) 0 10%, var(--tubo-claro) 10% 22%, var(--tubo) 22% 72%, var(--tubo-osc) 72%); }
+.tubo::before { left: 0; right: 0; top: 0; height: 40px; z-index: 1; }
+.tubo::after { left: 8px; right: 8px; top: 36px; bottom: 0; border-bottom: 0; }
+
+/* Goal: staircase, flag and castle; the guard patrols in front. */
+.meta { width: 420px; height: 220px; }
+.meta > svg:first-child { width: 420px; height: 220px; display: block; }
+.koopa { position: absolute; left: 150px; bottom: 0; width: 48px; height: 75px; animation: patrulla 7s linear infinite; }
+/* A single sprite frame: the step is a one-pixel bounce of the drawing. */
+.koopa use { animation: bote .36s steps(1) infinite; }
+@keyframes bote { 50% { transform: translateY(-1px); } }
+/* Walks to the castle, turns around and goes back to the flag. */
+@keyframes patrulla {
+  0% { transform: translateX(0) scaleX(1); }
+  48% { transform: translateX(130px) scaleX(1); }
+  50% { transform: translateX(130px) scaleX(-1); }
+  98% { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+
+/* ---------- Text over the sky ---------- */
+/* Text sits low, near the floor: the sky above is left for the clouds. */
+.hero { width: 100vw; justify-content: flex-end; }
+.hero h1 { font: 400 clamp(30px, 5.6vw, 78px) / 1.15 var(--titulo); letter-spacing: -.02em; text-shadow: 5px 5px 0 var(--negro); }
+.hero h1 em { font-style: normal; color: var(--acento); display: block; }
+.lede { max-width: 48ch; font-size: clamp(17px, 1.5vw, 21px); font-weight: 600; text-shadow: 2px 2px 0 var(--negro); }
+/* In the body font: Press Start 2P doesn't include the arrows. */
+.pista-aviso { font: 600 15px var(--cuerpo); text-shadow: 2px 2px 0 var(--negro); }
+
+/* ---------- Panels: black text box with a double border ---------- */
+.panel {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  width: min(640px, 100%); padding: 22px 24px;
+  background: var(--panel); border: 4px solid var(--panel-borde); box-shadow: 0 0 0 4px var(--negro), 10px 10px 0 4px rgba(0, 0, 0, .25);
+}
+.marca { font: 400 10px var(--titulo); color: var(--acento); letter-spacing: .04em; }
+.panel h2 { font: 400 clamp(18px, 2.2vw, 30px) / 1.25 var(--titulo); }
+.panel h2 em { font-style: normal; color: var(--acento); }
+.desc, .pitch, .nota { font-size: clamp(15px, 1.2vw, 18px); color: var(--gris-texto); }
+.nota { font-size: 14px; color: var(--gris-nota); }
+
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.btn {
+  display: inline-block; padding: 12px 16px; background: var(--blanco); color: var(--negro);
+  border: 4px solid var(--negro); box-shadow: 4px 4px 0 var(--negro), inset -4px -4px 0 var(--gris-boton);
+  font: 400 11px/1.4 var(--titulo); text-decoration: none; overflow-wrap: anywhere;
+  transition: transform .1s, box-shadow .1s;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--negro), inset -4px -4px 0 var(--gris-boton); }
+.btn-lg { font-size: clamp(10px, 1.1vw, 13px); padding: 14px 18px; }
+.enlace { font: 600 16px var(--cuerpo); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.enlace:hover { color: var(--acento); }
+.hero .enlace { text-shadow: 2px 2px 0 var(--negro); }
+
+.etiqueta { font: 400 10px var(--titulo); color: var(--acento); }
+.grandes { list-style: none; margin: 0; padding: 0; font: 400 clamp(16px, 2vw, 26px) / 1.6 var(--titulo); }
+.grandes li.on::before { content: "■ "; color: var(--acento); }
+.chips, .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li { font: 600 14px var(--cuerpo); padding: 4px 10px; border: 2px solid var(--blanco); }
+.chips li.on { background: var(--blanco); color: var(--negro); }
+.tags li { font: 600 13px var(--cuerpo); padding: 2px 8px; background: var(--acento); color: var(--negro); }
+
+.remoto { width: min(72vw, 900px); }
+.stack { width: min(92vw, 1100px); }
+.stack .panel { width: 100%; padding-inline: 0; }
+.stack .panel > :not([data-cinta]) { margin-inline: 24px; }
+.stack [data-cinta] { width: 100%; --c-fg: var(--blanco); --c-muted: var(--gris-nota); --c-line: var(--gris-linea); --c-font: var(--cuerpo); }
+
+.proyecto { width: min(78vw, 1000px); }
+.proyecto .panel { width: min(720px, 100%); }
+.media { width: 100%; max-height: 34vh; aspect-ratio: 16 / 9; overflow: hidden; border: 4px solid var(--blanco); background: var(--vacio); }
+.media video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.media.vacio { display: grid; place-items: center; background: repeating-conic-gradient(var(--vacio-a) 0 25%, var(--vacio-b) 0 50%) 0 0 / 24px 24px; }
+.media.vacio span { font: 400 10px var(--titulo); color: var(--gris-nota); background: var(--negro); padding: 6px 10px; }
+.pronto { font: 400 10px var(--titulo); color: var(--gris-nota); padding: 10px 12px; border: 2px dashed var(--gris-nota); }
+
+.github { width: min(90vw, 1080px); }
+.grafica { display: block; width: 100%; padding: 12px; background: var(--blanco); border: 4px solid var(--blanco); }
+.grafica img { display: block; width: 100%; height: auto; }
+
+/* The last frame is wider: panel on the left and the goal on the right. */
+.final { width: max(100vw, 1180px); }
+.final .panel { width: min(540px, calc(100vw - 40px)); }
+.final .meta { right: 4vw; }
+.canales { list-style: none; margin: 0; padding: 0; width: 100%; }
+.canales li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-top: 2px dashed var(--gris-raya); }
+.canales span { font: 400 10px var(--titulo); color: var(--acento); }
+.canales a { font: 600 18px var(--cuerpo); text-decoration: none; overflow-wrap: anywhere; }
+.canales a:hover { color: var(--acento); }
+
+/* ---------- Top scoreboard: current section and progress ---------- */
+.tira {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 5; height: 56px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0 28px;
+  font: 400 11px/1.8 var(--titulo); text-transform: uppercase; text-shadow: 2px 2px 0 var(--negro); pointer-events: none;
+}
+.tira > :last-child { text-align: right; }
+.tira-centro { display: grid; justify-items: center; gap: 6px; }
+.progreso { width: 180px; height: 8px; border: 2px solid var(--blanco); box-shadow: 2px 2px 0 var(--negro); }
+.progreso i { display: block; height: 100%; background: var(--acento); transform: scaleX(0); transform-origin: left; }
+
+.pie {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  padding: 20px 5vw; background: var(--negro); color: var(--blanco); font: 400 10px/1.8 var(--titulo); text-transform: uppercase;
+}
+
+/* ---------- Mobile: one frame per screen ---------- */
+@media (max-width: 760px) {
+  :root { --head-h: 64px; --suelo: 48px; }
+  .top { padding: 0 12px; }
+  .barra { height: 44px; }
+  .barra .marca-ac { --marca-tam: 32px; }
+  .secciones a { padding: 5px 7px; font-size: 12px; }
+  .barra .prefs { gap: 4px; }
+  .barra .prefs__btn { min-width: 28px; height: 28px; padding: 0 4px; font-size: 8px; }
+  .cuadro { width: 100vw; padding: 64px 16px calc(var(--suelo) + 16px); gap: 12px; }
+  .remoto, .proyecto, .github, .stack { width: 100vw; }
+  .panel { padding: 16px; gap: 10px; }
+  .media { max-height: 24vh; }
+  .tira { padding: 0 12px; font-size: 8px; }
+  .tira > span:first-child, .tira > span:last-child { display: none; }
+  .tira { grid-template-columns: 1fr; }
+  .progreso { width: 120px; }
+  /* The last frame continues to the right of the panel: the goal comes in after it. */
+  .final { width: calc(100vw + 460px); }
+  .d.arbusto { width: 96px; height: 32px; }
+  /* The home text takes the bottom half: the blocks move up to the open sky. */
+  .hero .d.fila { bottom: auto; top: 190px; }
+  .hero .d.moneda { bottom: auto; top: 138px; }
+}
+@media (max-width: 480px) {
+  .secciones a:first-child { display: none; }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  .media { max-height: 18vh; }
+  .desc { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q, .moneda, .koopa, .koopa use { animation: none; }
+}
+
+/* ---------- Light mode ---------- */
+/* html.ligero (comun/preferencias.js): on slow devices this design drops its
+   costliest effects and keeps its look. */
+/* The level keeps scrolling; only the endless decorative loops stop. */
+html.ligero .q, html.ligero .moneda, html.ligero .koopa, html.ligero .koopa use { animation: none; }

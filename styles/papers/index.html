@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Design reached from inicio (/): kept out of search results so visitors land on inicio. -->
+  <meta name="robots" content="noindex, follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="titulo.inicio" data-v-diseno="@disenos.papers">AndreewCodes · Papeles</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg" />
+
+  <!-- Set theme before paint to avoid a flash of the wrong mode. -->
+  <link rel="stylesheet" href="../comun/preferencias.css?v=4" />
+  <script src="../comun/textos.js?v=4"></script>
+  <script src="../comun/preferencias.js?v=5"></script>
+  <script src="../comun/marca.js?v=3"></script>
+
+  <link rel="preload" href="../../assets/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/fonts/bricolage-grotesque.css" />
+  <link rel="stylesheet" href="../../assets/fonts/ibm-plex-mono.css" />
+  <link rel="stylesheet" href="../../assets/fonts/ibm-plex-sans.css" />
+
+  <link rel="stylesheet" href="../comun/rueda.css?v=7" />
+
+  <link rel="stylesheet" href="../comun/marca.css?v=1" />
+  <link rel="stylesheet" href="estilo.css?v=8" />
+</head>
+<body data-raiz="../">
+  <a class="skip-link" href="#main" data-t="nav.saltar">Saltar al contenido</a>
+
+  <header class="topbar">
+    <a class="marca-ac" data-marca href="../../index.html?d=papers" aria-label="Elegir otro diseño" title="Elegir otro diseño" data-ta="aria-label:marca.elegir; title:marca.elegir"></a>
+    <nav class="nav" aria-label="Secciones" data-ta="aria-label:nav.secciones">
+      <a class="nav__route" href="index.html" aria-current="page" data-t="nav.inicio">Inicio</a>
+      <a class="nav__route" href="proyectos/index.html" data-t="nav.proyectos">Proyectos</a>
+      <a class="nav__route" href="contacto/index.html" data-t="nav.contacto">Contacto</a>
+    </nav>
+    <div data-prefs></div>
+  </header>
+
+  <main id="main" class="hojas" data-hojas>
+    <!-- HERO -->
+    <section class="hero hoja">
+      <span class="hoja__lamina" aria-hidden="true" data-t="papers.lamina_seccion" data-v-n="01" data-v-total="05" data-v-seccion="@nav.inicio">LÁM. 01/05 · Inicio</span>
+      <div class="hero__inner">
+        <h1 class="hero__name reveal">
+          Andreew<br />Codes
+        </h1>
+        <p class="hero__lede reveal" data-t="perfil.lede">Desarrollo web, apps y automatización. Estudiante de Ing. en Computación. Domótica, diseño de software y colaboración.</p>
+
+        <!-- Remote-ready: the first thing an international remote recruiter looks for. -->
+        <div class="remote-badge reveal" role="group" aria-label="Disponibilidad para trabajo remoto" data-ta="aria-label:estado.disponibilidad_aria">
+          <span class="remote-badge__label" data-t="estado.listo_remoto">Listo para remoto</span>
+          <span class="remote-badge__items">
+            <span class="chip chip--accent"><span class="chip__dot"></span> <span data-t="estado.remoto">Disponible para remoto</span></span>
+            <span class="chip">GMT-5</span>
+            <span class="chip"><span data-t="datos.ingles_fluido">Inglés fluido</span></span>
+          </span>
+        </div>
+
+        <div class="hero__meta reveal">
+          <span class="chip"><span class="chip__dot"></span> <span data-t="datos.buscando">Buscando prácticas · 2027</span></span>
+          <span class="chip" data-t="perfil.carrera">Ing. en Computación</span>
+        </div>
+        <div class="hero__links reveal">
+          <a class="btn btn--solid" href="mailto:inquires@andreewcodes.dev" data-t="contacto.cta">Contáctame</a>
+          <a class="link-arrow" href="https://github.com/AndreewCore" rel="noopener">GitHub <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK: both marquees share one sheet -->
+    <section class="hoja hoja--banda reveal" aria-labelledby="stack-title">
+      <span class="hoja__lamina" aria-hidden="true" data-t="papers.lamina_seccion" data-v-n="02" data-v-total="05" data-v-seccion="STACK">LÁM. 02/05 · STACK</span>
+      <div class="section__head">
+        <h2 class="section__title" id="stack-title" data-t="stack.con_que">Con qué trabajo</h2>
+      </div>
+    <section id="skills" class="marquee-band" aria-label="Lenguajes de programación" data-ta="aria-label:stack.lenguajes_aria">
+      <p class="banda__rotulo" aria-hidden="true" data-t="stack.lenguajes">Lenguajes</p>
+      <div class="marquee">
+        <!-- Filled and looped by comun/cinta.js, shared by every design. -->
+        <ul class="marquee__track" data-bucle="lenguajes"></ul>
+      </div>
+    </section>
+
+    <section id="tools" class="marquee-band" aria-label="Herramientas de desarrollo" data-ta="aria-label:stack.herramientas_aria">
+      <p class="banda__rotulo" aria-hidden="true" data-t="stack.herramientas">Herramientas</p>
+      <div class="marquee">
+        <!-- Filled and looped by comun/cinta.js, shared by every design. -->
+        <ul class="marquee__track marquee__track--reverse" data-bucle="herramientas"></ul>
+      </div>
+    </section>
+    <script src="../comun/cinta.js?v=8"></script>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section section--wide hoja reveal">
+      <span class="hoja__lamina" aria-hidden="true" data-t="papers.lamina_seccion" data-v-n="03" data-v-total="05" data-v-seccion="@nav.proyectos">LÁM. 03/05 · Proyectos</span>
+      <div class="section__head">
+        <span class="section__num">01</span>
+        <h2 class="section__title" data-t="nav.proyectos">Proyectos</h2>
+      </div>
+      <!-- Viewer: the list picks which project is shown beside it. Without JS
+           every panel is shown in a row; sitio.js turns on tab mode. -->
+      <div class="section__body viewer" data-viewer>
+        <div class="viewer__list" role="tablist" aria-label="Proyectos" aria-orientation="vertical" data-ta="aria-label:nav.proyectos">
+            <button class="viewer__tab" type="button" role="tab" id="tab-cloth-to-go" aria-controls="panel-cloth-to-go" aria-selected="true">
+              <span class="viewer__tab-num">01</span>
+              <span class="viewer__tab-name">Cloth to Go</span>
+            </button>
+            <button class="viewer__tab" type="button" role="tab" id="tab-foodgestor" aria-controls="panel-foodgestor" aria-selected="false" tabindex="-1">
+              <span class="viewer__tab-num">02</span>
+              <span class="viewer__tab-name">FoodGestor</span>
+            </button>
+            <button class="viewer__tab" type="button" role="tab" id="tab-dota-stats" aria-controls="panel-dota-stats" aria-selected="false" tabindex="-1">
+              <span class="viewer__tab-num">03</span>
+              <span class="viewer__tab-name">Dota 2 Stats</span>
+            </button>
+            <button class="viewer__tab" type="button" role="tab" id="tab-andreewcodes" aria-controls="panel-andreewcodes" aria-selected="false" tabindex="-1">
+              <span class="viewer__tab-num">04</span>
+              <span class="viewer__tab-name">andreewcodes.dev</span>
+            </button>
+            <button class="viewer__tab" type="button" role="tab" id="tab-ferremas" aria-controls="panel-ferremas" aria-selected="false" tabindex="-1">
+              <span class="viewer__tab-num">05</span>
+              <span class="viewer__tab-name">Ferremas</span>
+            </button>
+        </div>
+        <div class="viewer__stage">
+          <article class="viewer__panel" role="tabpanel" id="panel-cloth-to-go" aria-labelledby="tab-cloth-to-go">
+            <div class="card__media">
+              <video poster="../../assets/demos/cloth-to-go-poster.jpg?v=2" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de Cloth to Go: la web con el catálogo de prendas y, en la app móvil, filtrar por categoría, añadir al carrito, elegir entrega y pago, confirmar el alquiler, canjear puntos y ajustar tema, tamaño de texto, animaciones y contraste" data-ta="aria-label:proyectos.cloth.demo">
+                <source data-src="../../assets/demos/cloth-to-go.webm?v=2" type="video/webm" />
+                <source data-src="../../assets/demos/cloth-to-go.mp4?v=2" type="video/mp4" />
+              </video>
+            </div>
+            <p class="viewer__count">01 / 05</p>
+            <h3 class="card__title">Cloth to Go</h3>
+            <p class="card__desc" data-t="proyectos.cloth.desc">Aplicación y página web para alquiler de ropa con un sistema de puntos de fidelización.</p>
+            <ul class="card__stack"><li>JavaScript</li><li>CSS</li><li>HTML</li><li>Fastify</li><li>Prisma</li><li>Supabase</li><li>Render</li></ul>
+            <div class="card__actions">
+              <a class="btn btn--solid card__btn" href="https://andreewcore.github.io/cloth-to-go/" rel="noopener" data-t="proyectos.ver_en_vivo" aria-label="Ver Cloth to Go en vivo" data-ta="aria-label:proyectos.ver_en_vivo_de" data-v-p="Cloth to Go">Ver en vivo</a>
+              <a class="btn btn--ghost card__btn" href="https://github.com/AndreewCore/cloth-to-go" rel="noopener" aria-label="Repositorio de Cloth to Go en GitHub" data-ta="aria-label:proyectos.repo_de" data-v-p="Cloth to Go">GitHub</a>
+            </div>
+          </article>
+          <article class="viewer__panel" role="tabpanel" id="panel-foodgestor" aria-labelledby="tab-foodgestor">
+            <div class="card__media">
+              <video poster="../../assets/demos/foodgestor-poster.jpg?v=3" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de FoodGestor: panel de inicio con alertas de lotes caducados, registro de un desperdicio, listado de productos con su stock, historial de movimientos, reportes, catálogos y cambio de idioma" data-ta="aria-label:proyectos.foodgestor.demo">
+                <source data-src="../../assets/demos/foodgestor.webm?v=3" type="video/webm" />
+                <source data-src="../../assets/demos/foodgestor.mp4?v=3" type="video/mp4" />
+              </video>
+            </div>
+            <p class="viewer__count">02 / 05</p>
+            <h3 class="card__title">FoodGestor</h3>
+            <p class="card__desc" data-t="proyectos.foodgestor.desc">Sistema de control de inventario de alimentos para un restaurante mediano, con acceso por roles e ingreso en dos pasos.</p>
+            <ul class="card__stack"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Django</li><li>React Native</li><li>SQL</li></ul>
+            <div class="card__actions">
+              <a class="btn btn--solid card__btn" href="https://food-gestor-mu.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo" aria-label="Ver FoodGestor en vivo" data-ta="aria-label:proyectos.ver_en_vivo_de" data-v-p="FoodGestor">Ver en vivo</a>
+            </div>
+          </article>
+          <article class="viewer__panel" role="tabpanel" id="panel-dota-stats" aria-labelledby="tab-dota-stats">
+            <div class="card__media">
+              <video poster="../../assets/demos/dota-stats-poster.jpg" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de Dota 2 Stats: perfil con porcentaje de victorias, promedios de carrera, héroes más jugados y partidas recientes, y la comparación lado a lado con otro jugador" data-ta="aria-label:proyectos.dota.demo">
+                <source data-src="../../assets/demos/dota-stats.webm" type="video/webm" />
+                <source data-src="../../assets/demos/dota-stats.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="viewer__count">03 / 05</p>
+            <h3 class="card__title">Dota 2 Stats</h3>
+            <p class="card__desc" data-t="proyectos.dota.desc">Aplicación web y nativa para consultar estadísticas de Dota 2 mediante Steam ID vía OpenDota API.</p>
+            <ul class="card__stack"><li>Rust</li><li>HTML</li></ul>
+            <div class="card__actions">
+              <a class="btn btn--solid card__btn" href="https://dota-stats-cap.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo" aria-label="Ver Dota 2 Stats en vivo" data-ta="aria-label:proyectos.ver_en_vivo_de" data-v-p="Dota 2 Stats">Ver en vivo</a>
+              <a class="btn btn--ghost card__btn" href="https://github.com/AndreewCore/Dota-Stats-CLI-APP" rel="noopener" aria-label="Repositorio de Dota 2 Stats en GitHub" data-ta="aria-label:proyectos.repo_de" data-v-p="Dota 2 Stats">GitHub</a>
+            </div>
+          </article>
+          <article class="viewer__panel" role="tabpanel" id="panel-andreewcodes" aria-labelledby="tab-andreewcodes">
+            <!-- Drop a GIF/image here: replace the div with <img src="../../assets/demos/andreewcodes.webp" alt="Demo de andreewcodes.dev" loading="lazy" />. -->
+            <div class="card__media" aria-hidden="true">
+              <span class="card__media-hint" data-t="proyectos.gif_pendiente">GIF de demo · por agregar</span>
+            </div>
+            <p class="viewer__count">04 / 05</p>
+            <h3 class="card__title">andreewcodes.dev</h3>
+            <p class="card__desc" data-t="proyectos.andreewcodes.desc">Mi sitio oficial: un escritorio acogedor con widgets, logros para visitantes y una cinta de proyectos. HTML, CSS y JS sin compilar.</p>
+            <ul class="card__stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Cloudflare</li></ul>
+            <div class="card__actions">
+              <a class="btn btn--solid card__btn" href="https://andreewcodes.dev" rel="noopener" data-t="proyectos.ver_en_vivo" aria-label="Ver andreewcodes.dev en vivo" data-ta="aria-label:proyectos.ver_en_vivo_de" data-v-p="andreewcodes.dev">Ver en vivo</a>
+            </div>
+          </article>
+          <article class="viewer__panel" role="tabpanel" id="panel-ferremas" aria-labelledby="tab-ferremas">
+            <!-- Drop a GIF/image here: replace the div with <img src="../../assets/demos/ferremas.gif" alt="Demo de Ferremas" loading="lazy" />. -->
+            <div class="card__media" aria-hidden="true">
+              <span class="card__media-hint" data-t="proyectos.gif_pendiente">GIF de demo · por agregar</span>
+            </div>
+            <p class="viewer__count">05 / 05</p>
+            <h3 class="card__title">Ferremas</h3>
+            <p class="card__desc" data-t="proyectos.ferremas.desc">Página web y sistema de administración de una ferretería, con automatización de imágenes para redes sociales y manejo de inventario.</p>
+            <ul class="card__stack"><li>TypeScript</li><li>Next.js</li><li>React</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind CSS</li><li>Docker</li><li>Neon</li><li>Cloudflare</li></ul>
+            <div class="card__actions">
+              <!-- TODO: link to the live project -->
+              <a class="btn btn--solid card__btn" href="" data-t="proyectos.ver_en_vivo" aria-label="Ver Ferremas en vivo" data-ta="aria-label:proyectos.ver_en_vivo_de" data-v-p="Ferremas">Ver en vivo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="section__more">
+        <a class="btn btn--solid btn--lg" href="proyectos/index.html"><span data-t="proyectos.ver_mas">Ver más proyectos</span> <span aria-hidden="true">→</span></a>
+      </p>
+    </section>
+
+    <!-- GITHUB ACTIVITY -->
+    <section id="github" class="section hoja reveal">
+      <span class="hoja__lamina" aria-hidden="true" data-t="papers.lamina_seccion" data-v-n="04" data-v-total="05" data-v-seccion="GITHUB">LÁM. 04/05 · GITHUB</span>
+      <div class="section__head">
+        <span class="section__num">02</span>
+        <h2 class="section__title" data-t="github.actividad">Actividad en GitHub</h2>
+      </div>
+      <div class="section__body">
+        <a class="github-graph" href="https://github.com/AndreewCore" rel="noopener" aria-label="Ver el perfil de GitHub de AndreewCodes" data-ta="aria-label:github.ver_perfil">
+          <img src="https://ghchart.rshah.org/3d4dff/AndreewCore" alt="Calendario de contribuciones de GitHub de AndreewCore" loading="lazy" data-ta="alt:github.alt" />
+        </a>
+        <p class="github-note" data-t="github.nota">Calendario de Contribuciones en Vivo</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section--contact hoja reveal">
+      <span class="hoja__lamina" aria-hidden="true" data-t="papers.lamina_seccion" data-v-n="05" data-v-total="05" data-v-seccion="@nav.contacto">LÁM. 05/05 · Contacto</span>
+      <div class="section__head">
+        <span class="section__num">03</span>
+        <h2 class="section__title" data-t="nav.contacto">Contacto</h2>
+      </div>
+      <div class="section__body contact">
+        <p class="contact__pitch" data-t="contacto.pitch">¿Buscas a alguien para prácticas o un proyecto de desarrollo web, apps o automatización? Escríbeme y conversamos.</p>
+        <a class="btn btn--solid btn--lg" href="mailto:inquires@andreewcodes.dev">inquires@andreewcodes.dev</a>
+        <div class="contact__links">
+          <a class="link-arrow" href="https://github.com/AndreewCore" rel="noopener">GitHub <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> AndreewCodes</span>
+  </footer>
+
+  <script src="sitio.js?v=2"></script>
+  <nav class="rueda" data-rueda><div class="rueda__pista"></div></nav>
+  <script src="../comun/opciones.js?v=15"></script>
+  <script src="../comun/rueda.js?v=10"></script>
+  <script src="actual.js?v=4"></script>
+  <script src="../comun/videos.js?v=3"></script>
+</body>
+</html>

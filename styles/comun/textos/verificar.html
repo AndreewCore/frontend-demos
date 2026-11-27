@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Dictionary checker: open it through the local server
+       (http://localhost:8000/styles/comun/textos/verificar.html). -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Verificador de textos</title>
+  <style>
+    :root { --bg: #0f1115; --fg: #e8eaee; --dim: #9aa1ad; --ok: #34c28a; --err: #ff6b5e; --warn: #e0a93a; --line: #2a2f38; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 24px 64px; background: var(--bg); color: var(--fg); font: 14px/1.5 ui-monospace, monospace; }
+    h1 { font: 700 22px system-ui, sans-serif; margin: 0 0 6px; }
+    p.sub { color: var(--dim); margin: 0 0 24px; }
+    section { border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    h2 { font: 600 15px system-ui, sans-serif; margin: 0 0 10px; display: flex; gap: 10px; align-items: center; }
+    .n { font: 600 12px ui-monospace, monospace; padding: 1px 8px; border-radius: 999px; background: var(--line); }
+    .n.err { background: var(--err); color: #000; } .n.warn { background: var(--warn); color: #000; } .n.ok { background: var(--ok); color: #000; }
+    ul { margin: 0; padding-left: 18px; } li { margin: 3px 0; word-break: break-word; }
+    code { color: #aab4ff; } .dim { color: var(--dim); }
+  </style>
+</head>
+<body>
+  <h1>Verificador de textos</h1>
+  <p class="sub">Compara es.json, en.json, las páginas y los scripts. Rojo: hay que corregirlo. Ámbar: revisar.</p>
+  <div id="salida">Revisando…</div>
+  <script>
+    // Pages and scripts that use the dictionary. Paths are relative to styles/.
+    const DISENOS = ["bento", "factory", "dashboard", "showcase", "stars", "platformer", "papers"];
+    const PAGINAS = ["../index.html", "../404.html", ...DISENOS.flatMap((d) => [`${d}/index.html`, `${d}/proyectos/index.html`, `${d}/contacto/index.html`])];
+    const SCRIPTS = ["comun/textos.js", "comun/preferencias.js", "comun/rueda.js", "comun/opciones.js", "bento/bento.js", "showcase/escaparate.js",
+      "platformer/carril.js", "stars/profundidad.js", "papers/actual.js", "papers/sitio.js", "factory/fabrica.js"];
+    // Text that reads the same in both languages and needs no key: names, tech,
+    // URLs and data. Decorative arrows are ignored before checking.
+    const NOMBRES = ["AndreewCodes", "Andreew", "Codes", "ANDREEW", "CODES", "AndreewCore", "@AndreewCore", "AC", "dev", "GitHub", "Linux", "GMT-5",
+      "STACK", "Stack", "ENTER", "Cloth to Go", "FoodGestor", "Dota 2 Stats", "andreewcodes.dev", "Ferremas", "JavaScript", "HTML", "CSS", "Bootstrap", "TypeScript",
+      "Rust", "Java", "Python", "C", "SQL", "Claude Code", "Node.js", "NPM", "PNPM", "React", "Django", "Vite", "Tailwind", "Tailwind CSS", "React Native", "Next.js", "Spring Boot", "Fastify", "Prisma", "PostgreSQL", "Supabase", "Render", "Leaflet", "Docker", "Neon", "Cloudflare", "Arch Linux", "Debian", "Ubuntu", "Linux Mint"];
+    const URL_O_CORREO = /^(@?[\w.-]+\.[a-z]{2,}(\/\S*)?|[\w.-]+@[\w.-]+|github\.com\/\S*)$/i;
+    /** True when a text needs no translation (a name, a list of names, a URL, a number…). */
+    const propio = (texto) => {
+      const t = texto.replace(/[←→↑↓↗↵▲▼✓…]/g, "").trim();
+      if (!t || /^[\d\s/·.:%©-]+$/.test(t) || /^©/.test(t) || URL_O_CORREO.test(t) || /^DET\. [A-E]( · \d \/ \d)?$/.test(t)) return true;
+      return t.split(/\s*·\s*/).every((p) => NOMBRES.includes(p));
+    };
+    const ATRIBUTOS = ["aria-label", "title", "alt", "placeholder", "data-nombre", "data-capa"];
+    const raiz = new URL("../../", location.href);
+
+    /** Fetches a file relative to styles/ as text ("" if it doesn't exist). */
+    const leer = (ruta) => fetch(new URL(ruta, raiz)).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+
+    /** Renders a template with variables, translating "@key" values with `dic`. */
+    const render = (dic, clave, vars) =>
+      (dic[clave] ?? "").replace(/\{(\w+)\}/g, (todo, v) => (vars[v] === undefined ? todo : vars[v].startsWith("@") ? dic[vars[v].slice(1)] ?? vars[v] : vars[v]));
+
+    /** The element's data-v-* attributes. */
+    const variables = (el) => Object.fromEntries([...el.attributes].filter((a) => a.name.startsWith("data-v-")).map((a) => [a.name.slice(7), a.value]));
+
+    const normal = (s) => s.replace(/\s+/g, " ").trim();
+
+    async function verificar() {
+      const [es, en] = await Promise.all(["es", "en"].map((l) => fetch(`${l}.json`).then((r) => r.json())));
+      const errores = [], avisos = [], usadas = new Set();
+      const err = (grupo, msg) => errores.push([grupo, msg]);
+      const aviso = (grupo, msg) => avisos.push([grupo, msg]);
+
+      // 1. Both dictionaries: same keys, nothing empty, same {variables}.
+      const vars = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+      for (const k of new Set([...Object.keys(es), ...Object.keys(en)])) {
+        if (!(k in es)) err("Diccionarios", `<code>${k}</code> está en en.json pero falta en es.json`);
+        else if (!(k in en)) err("Diccionarios", `<code>${k}</code> está en es.json pero falta en en.json (sin traducir)`);
+        else {
+          if (!es[k].trim() || !en[k].trim()) err("Diccionarios", `<code>${k}</code> tiene un texto vacío`);
+          if (vars(es[k]) !== vars(en[k])) err("Diccionarios", `<code>${k}</code>: las variables no coinciden ({${vars(es[k])}} / {${vars(en[k])}})`);
+        }
+      }
+
+      // 2. Pages: keys exist, the written Spanish matches es.json, no visible text or attribute without a key.
+      for (const ruta of PAGINAS) {
+        const fuente = await leer(ruta);
+        if (!fuente) { err("Páginas", `no se pudo leer <code>${ruta}</code>`); continue; }
+        const doc = new DOMParser().parseFromString(fuente, "text/html");
+        doc.querySelectorAll("[data-t]").forEach((el) => {
+          const k = el.dataset.t, v = variables(el);
+          usadas.add(k); Object.values(v).filter((x) => x.startsWith("@")).forEach((x) => usadas.add(x.slice(1)));
+          if (!(k in es)) return err("Páginas", `${ruta}: la clave <code>${k}</code> no existe`);
+          if (el.children.length) err("Páginas", `${ruta}: <code>${k}</code> tiene etiquetas dentro y el diccionario las borraría`);
+          const esperado = normal(render(es, k, v));
+          if (normal(el.textContent) !== esperado) aviso("HTML desfasado", `${ruta}: <code>${k}</code> dice «${normal(el.textContent)}» y es.json «${esperado}»`);
+        });
+        doc.querySelectorAll("[data-t-tactil]").forEach((el) => {
+          usadas.add(el.dataset.tTactil);
+          if (!(el.dataset.tTactil in es)) err("Páginas", `${ruta}: la clave táctil <code>${el.dataset.tTactil}</code> no existe`);
+        });
+        doc.querySelectorAll("[data-ta]").forEach((el) => {
+          const v = variables(el);
+          el.dataset.ta.split(";").map((p) => p.split(":").map((s) => s.trim())).forEach(([attr, k]) => {
+            usadas.add(k); Object.values(v).filter((x) => x.startsWith("@")).forEach((x) => usadas.add(x.slice(1)));
+            if (!(k in es)) return err("Páginas", `${ruta}: la clave <code>${k}</code> (atributo ${attr}) no existe`);
+            const esperado = normal(render(es, k, v));
+            if (normal(el.getAttribute(attr) ?? "") !== esperado) aviso("HTML desfasado", `${ruta}: ${attr} de <code>${k}</code> dice «${el.getAttribute(attr)}» y es.json «${esperado}»`);
+          });
+        });
+        // Visible text without a key.
+        const paseo = doc.createTreeWalker(doc.documentElement, NodeFilter.SHOW_TEXT);
+        for (let n = paseo.nextNode(); n; n = paseo.nextNode()) {
+          const texto = normal(n.textContent);
+          if (!texto || !/\p{L}/u.test(texto) || propio(texto)) continue;
+          const p = n.parentElement;
+          if (p.closest("script, style, svg, [data-t], [data-sin-t], [aria-hidden='true'] .cinta__nombre, .cinta__logo")) continue;
+          aviso("Texto sin clave", `${ruta}: «${texto.slice(0, 90)}» en &lt;${p.tagName.toLowerCase()}${p.className ? "." + String(p.className).split(" ")[0] : ""}&gt;`);
+        }
+        // Readable attributes without a key.
+        doc.querySelectorAll(ATRIBUTOS.map((a) => `[${a}]`).join(",")).forEach((el) => {
+          const cubiertos = (el.dataset.ta || "").split(";").map((p) => p.split(":")[0].trim());
+          ATRIBUTOS.forEach((a) => {
+            const valor = el.getAttribute(a);
+            if (valor === null || cubiertos.includes(a) || !/\p{L}/u.test(valor) || propio(normal(valor))) return;
+            aviso("Atributo sin clave", `${ruta}: ${a}="${valor}" en &lt;${el.tagName.toLowerCase()}&gt;`);
+          });
+        });
+        // Keys used by inline scripts.
+        doc.querySelectorAll("script:not([src])").forEach((s) => revisarScript(s.textContent, ruta));
+      }
+
+      // 3. Keys used by scripts must exist.
+      function revisarScript(codigo, ruta) {
+        const familias = [...new Set(Object.keys(es).map((k) => k.split(".")[0]))].join("|");
+        for (const m of codigo.matchAll(new RegExp(`["'\`]((?:${familias})\\.[\\w.-]+)["'\`]`, "g"))) {
+          usadas.add(m[1]);
+          if (!(m[1] in es)) err("Scripts", `${ruta}: usa <code>${m[1]}</code>, que no existe`);
+        }
+        if (/disenos\.\$\{/.test(codigo)) Object.keys(es).filter((k) => k.startsWith("disenos.")).forEach((k) => usadas.add(k));
+      }
+      for (const ruta of SCRIPTS) revisarScript(await leer(ruta), ruta);
+
+      // 4. Keys nobody uses.
+      Object.keys(es).filter((k) => !usadas.has(k)).forEach((k) => aviso("Claves sin uso", `<code>${k}</code> no se usa en ninguna página ni script`));
+
+      pintar(errores, avisos, Object.keys(es).length);
+    }
+
+    /** Writes the report grouped by kind. */
+    function pintar(errores, avisos, total) {
+      const grupos = {};
+      errores.forEach(([g, m]) => (grupos[g] ??= { err: [], warn: [] }).err.push(m));
+      avisos.forEach(([g, m]) => (grupos[g] ??= { err: [], warn: [] }).warn.push(m));
+      const resumen = `<section><h2>Resumen <span class="n ${errores.length ? "err" : avisos.length ? "warn" : "ok"}">${errores.length} errores · ${avisos.length} avisos</span></h2><p class="dim">${total} claves en el diccionario · ${PAGINAS.length} páginas · ${SCRIPTS.length} scripts.</p></section>`;
+      document.getElementById("salida").innerHTML = resumen + Object.entries(grupos).map(([g, { err, warn }]) =>
+        `<section><h2>${g} <span class="n ${err.length ? "err" : "warn"}">${err.length + warn.length}</span></h2><ul>${[...err, ...warn].map((m) => `<li>${m}</li>`).join("")}</ul></section>`).join("");
+    }
+
+    verificar();
+  </script>
+</body>
+</html>

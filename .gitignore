@@ -1,0 +1,33 @@
+# Local instructions for Claude Code: not part of the site.
+CLAUDE.md
+.claude/
+
+# Local project status marker.
+.projstatus
+
+# Operating system / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Dependencies, in case a build step is ever added
+node_modules/
+
+# Diplomas: personal files, local only. Not part of the site.
+Diplomas/
+
+# Original demo recordings: tens of MB each, not published.
+# The site serves the .mp4/.webm exported from them.
+assets/demos/originales/
+
+# Previous published site (before the revamp): kept locally, out of the repo.
+# Its full history stays in git.
+sitio-anterior/
+
+# Redesign proposals from before the revamp: local only.
+design/
+
+# Plataformero's early proposals draft: local only.
+styles/platformer/propuestas.html

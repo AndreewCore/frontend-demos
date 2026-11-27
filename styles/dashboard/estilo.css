@@ -1,0 +1,176 @@
+/* F · Tablero — an app interface: the profile in widgets and projects by status. */
+:root {
+  --bg: #eef0f3; --s: #ffffff; --l: #dde1e7; --i: #15181d; --m: #5b6270; --acc: #4f46e5; --acc-suave: #eceafd;
+  --col: #e3e6eb; --rail: #15181d; --btn: #15181d; --btn-fg: #fff;
+  /* Project statuses: the same color in the lane, the pill and the breakdown bar. */
+  --ok: #1a9a67; --codigo: #4f46e5; --pend: #b57f12;
+  --sombra: 0 1px 2px rgba(21, 24, 29, .05), 0 1px 1px rgba(21, 24, 29, .03);
+  --sombra-alta: 0 10px 28px -12px rgba(21, 24, 29, .22), 0 2px 4px rgba(21, 24, 29, .05);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: light;
+  /* The rail is dark in both themes. */
+  --rail-fg: #9aa3b2; --rail-fg-on: #fff; --rail-line: #2c323c; --rail-hover: #262b33;
+  --acc-fg: #fff;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115; --s: #171a20; --l: #2a2f38; --i: #e8eaee; --m: #9aa1ad; --acc: #818cf8; --acc-suave: #22244a;
+  --col: #13161b; --rail: #08090c; --btn: #e8eaee; --btn-fg: #0f1115;
+  --ok: #34c28a; --codigo: #818cf8; --pend: #e0a93a;
+  --sombra: 0 1px 0 rgba(255, 255, 255, .03) inset;
+  --sombra-alta: 0 14px 32px -14px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .05) inset;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--i); font-family: "DM Sans", system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--acc); }
+a:hover { color: var(--i); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+.mono { font-family: "DM Mono", monospace; }
+.f { display: grid; grid-template-columns: 76px minmax(0, 1fr); min-height: 100vh; }
+
+/* ---------- Side rail ---------- */
+.rail { position: sticky; top: 0; height: 100vh; background: var(--rail); border-right: 1px solid var(--l); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 0; }
+.rail .marca-ac { --marca-tam: 40px; margin-bottom: 16px; }
+.ri { position: relative; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--rail-fg); text-decoration: none; transition: color .2s, background-color .2s; }
+.ri:hover { color: var(--rail-fg-on); background: var(--rail-hover); }
+.ri.on { color: var(--rail-fg-on); background: var(--acc); box-shadow: 0 6px 18px -6px var(--acc); }
+/* Current page marker on the rail's edge, like in desktop apps. */
+.ri.on::before { content: ""; position: absolute; left: -14px; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--acc); }
+.ri:focus-visible { outline-color: var(--rail-fg-on); }
+.rail [data-prefs] { margin-top: auto; flex-direction: column; --p-radius: 12px; --p-fg: var(--rail-fg); --p-line: var(--rail-line); --p-hover-bg: var(--acc); --p-hover-fg: var(--acc-fg); --p-font: "DM Mono", monospace; }
+.rail .prefs__btn { width: 48px; height: 48px; }
+
+/* ---------- Header ---------- */
+.wrap { padding: 28px 36px 56px; display: flex; flex-direction: column; gap: 20px; min-width: 0; width: 100%; max-width: 1480px; margin-inline: auto; }
+.bar { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+.bar h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.bar .ruta { font-size: 12px; color: var(--m); text-transform: lowercase; }
+.pastilla { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font: 400 13px "DM Mono", monospace; background: var(--s); border: 1px solid var(--l); border-radius: 999px; padding: 8px 14px; box-shadow: var(--sombra); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; background: var(--m); }
+.dot.ok { background: var(--ok); } .dot.codigo { background: var(--codigo); } .dot.pend { background: var(--pend); }
+/* The "available" dot pulses: it's the only live thing in the header. */
+.dot.vivo { position: relative; }
+.dot.vivo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: latido 2.4s var(--ease) infinite; }
+@keyframes latido { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
+[data-rueda] { --r-bg: var(--s); --r-fg: var(--i); --r-muted: var(--m); --r-acc: var(--acc); --r-line: var(--l); --r-radius: 14px; --r-font: "DM Mono", monospace; --r-btn-radius: 10px; --r-shadow: var(--sombra); }
+/* Centred on the content column, not the window: half the 76px rail to the right. */
+.rueda { left: calc(50% + 38px); }
+.secs { display: flex; flex-direction: column; gap: 20px; }
+
+/* ---------- Widgets ---------- */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--s); border: 1px solid var(--l); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; box-shadow: var(--sombra); }
+.s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; }
+.alto { grid-row: span 2; }
+.ttl { font: 500 12px "DM Mono", monospace; color: var(--m); text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
+.lead { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; letter-spacing: -.01em; text-wrap: pretty; }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.mini div { background: var(--bg); border: 1px solid transparent; border-radius: 10px; padding: 12px; transition: border-color .2s; }
+.mini div:hover { border-color: var(--l); }
+.mini b { display: block; margin-top: 4px; }
+.card-cinta { padding: 20px 0 4px; overflow: hidden; }
+.card-cinta .ttl { padding: 0 20px; }
+.card-cinta .cinta { --c-fg: var(--i); --c-muted: var(--m); --c-line: var(--l); --c-font: "DM Mono", monospace; --c-gap: 3.5rem; --c-logo: 36px; --c-pad: 16px; }
+.card-cinta .cinta__fila { padding: 14px 0; }
+
+/* Cards that are links: they lift a little and the arrow nudges forward. */
+.gh, .tarea { transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .2s; }
+.gh { text-decoration: none; color: var(--i); }
+.gh:hover { color: var(--i); transform: translateY(-2px); box-shadow: var(--sombra-alta); border-color: color-mix(in srgb, var(--acc) 45%, var(--l)); }
+.flecha { margin-left: auto; transition: transform .35s var(--ease), color .2s; }
+.gh:hover .flecha { transform: translate(2px, -2px); color: var(--acc); }
+.ghchart { width: 100%; display: block; margin: auto 0; }
+[data-theme="dark"] .ghchart { filter: invert(1) hue-rotate(180deg) brightness(.9); }
+.pie { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--m); }
+
+/* ---------- Project board ---------- */
+.cab { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.cab h2 { font-size: 21px; letter-spacing: -.01em; }
+.cab a { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 400 13px "DM Mono", monospace; text-decoration: none; padding: 6px 10px; border-radius: 8px; transition: background-color .2s, color .2s; }
+.cab a:hover { background: var(--acc-suave); color: var(--acc); }
+/* Lanes: "Live" spans the full width and the two statuses with a single project
+   share the row below, so no column ends up three times longer. */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+/* Flex, not grid: with the title at full width, auto-fit doesn't collapse empty tracks. */
+.col { background: var(--col); border-radius: 16px; padding: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; }
+.col > .tarea { flex: 1 1 260px; }
+.col:not(.ancha) { container: carril / inline-size; }
+.col.ancha { grid-column: 1 / -1; }
+.col > .ttl { flex-basis: 100%; padding: 2px 4px; }
+.count { margin-left: auto; font: 500 12px "DM Mono", monospace; color: var(--i); background: var(--s); border-radius: 999px; padding: 2px 9px; }
+.tarea { padding: 14px; gap: 10px; }
+.tarea:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); }
+.tarea h3 { font-size: 16px; letter-spacing: -.01em; }
+.tarea p { font-size: 14px; color: var(--m); }
+/* Buttons always at the bottom, even when descriptions differ in length. */
+.tarea .acciones { margin-top: auto; padding-top: 2px; }
+.ph { aspect-ratio: 16 / 9; background: var(--bg); border-radius: 10px; display: grid; place-items: center; overflow: hidden; font: 400 11px "DM Mono", monospace; color: var(--m); }
+.ph.vacio { border: 1px dashed var(--l); background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, var(--l) 35%, transparent) 10px 11px), var(--bg); }
+.ph video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s var(--ease); }
+.tarea:hover .ph video { transform: scale(1.02); }
+/* In a single-project lane the card is wide: the demo moves to the left
+   instead of growing twice as tall as the "Live" ones. */
+@container carril (min-width: 520px) {
+  .tarea:has(.ph) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 18px; }
+  .tarea:has(.ph) .ph { grid-row: 1 / -1; align-self: start; }
+  .tarea:has(.ph) > :not(.ph) { grid-column: 2; }
+}
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 500 11px "DM Mono", monospace; padding: 3px 8px; border-radius: 6px; background: var(--bg); color: var(--i); border: 1px solid var(--l); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 10px; font-size: 13px; font-weight: 500; text-decoration: none; background: var(--btn); color: var(--btn-fg); border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s, transform .15s; }
+.btn:hover { background: var(--acc); color: var(--acc-fg); }
+.btn:active { transform: scale(.97); }
+.ghost { background: var(--s); color: var(--i); border-color: var(--l); }
+.ghost:hover { background: var(--s); color: var(--i); border-color: var(--i); }
+.big { height: 40px; font-size: 14px; }
+
+/* ---------- Subpages: project metrics and contact channels ---------- */
+.cifra { font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.nota { font-size: 12px; color: var(--m); }
+.ph span { padding: 0 8px; text-align: center; }
+/* Project breakdown by status: each segment is as long as its count. */
+.reparto { display: flex; gap: 3px; height: 8px; margin-top: auto; }
+.reparto span { flex: var(--n) 1 0; border-radius: 3px; }
+.reparto .resto { background: var(--l); }
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--m); }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.card .tags:last-child { margin-top: auto; }
+.pitch { font-size: clamp(22px, 2.6vw, 36px); line-height: 1.35; letter-spacing: -.015em; text-wrap: balance; }
+.mensaje { justify-content: space-between; gap: 24px; padding: 28px; }
+.mensaje .acciones { gap: 8px; }
+.canal { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; background: var(--bg); border: 1px solid transparent; color: var(--i); text-decoration: none; min-width: 0; transition: border-color .2s, color .2s; }
+.canal:hover { color: var(--acc); border-color: var(--l); }
+.canal > span { display: flex; flex-direction: column; min-width: 0; }
+.canal .mono { font-size: 12px; color: var(--m); overflow-wrap: anywhere; }
+.canal > svg:last-child { margin-left: auto; flex: none; transition: transform .35s var(--ease); }
+.canal:hover > svg:last-child { transform: translate(2px, -2px); }
+
+@media (max-width: 1100px) {
+  .s3, .s4, .s5, .s7, .s8 { grid-column: span 12; }
+  .alto { grid-row: auto; }
+  .cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .f { grid-template-columns: 1fr; }
+  .rueda { left: 50%; }
+  .rail { position: sticky; top: 0; z-index: 10; height: auto; flex-direction: row; justify-content: center; padding: 8px; }
+  .rail .marca-ac { margin: 0 8px 0 0; }
+  .ri.on::before { left: 12px; right: 12px; top: auto; bottom: -8px; width: auto; height: 3px; border-radius: 3px 3px 0 0; }
+  .rail [data-prefs] { margin: 0 0 0 auto; flex-direction: row; }
+  .rail .prefs__btn { width: 40px; height: 40px; }
+  .wrap { padding: 20px 16px 40px; }
+  .bar h1 { font-size: 24px; }
+  .pastilla { margin-left: 0; }
+  .mensaje { padding: 24px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot.vivo::after { animation: none; }
+  .gh, .tarea, .ph video, .flecha, .canal > svg:last-child { transition: none; }
+  .gh:hover, .tarea:hover, .tarea:hover .ph video { transform: none; }
+}
+
+/* ---------- Light mode ---------- */
+/* html.ligero (comun/preferencias.js): on slow devices this design drops its
+   costliest effects and keeps its look. */
+html.ligero .dot.vivo::after { animation: none; }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Design reached from inicio (/): kept out of search results so visitors land on inicio. -->
+  <meta name="robots" content="noindex, follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="titulo.pagina" data-v-pagina="@nav.contacto" data-v-diseno="@disenos.papers">Contacto · Papeles · AndreewCodes</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../../../assets/brand/favicon.svg" />
+
+  <!-- Set theme before paint to avoid a flash of the wrong mode. -->
+  <link rel="stylesheet" href="../../comun/preferencias.css?v=4" />
+  <script src="../../comun/textos.js?v=4"></script>
+  <script src="../../comun/preferencias.js?v=5"></script>
+  <script src="../../comun/marca.js?v=3"></script>
+
+  <link rel="preload" href="../../../assets/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../assets/fonts/bricolage-grotesque.css" />
+  <link rel="stylesheet" href="../../../assets/fonts/ibm-plex-mono.css" />
+  <link rel="stylesheet" href="../../../assets/fonts/ibm-plex-sans.css" />
+
+  <link rel="stylesheet" href="../../comun/rueda.css?v=7" />
+
+  <link rel="stylesheet" href="../../comun/marca.css?v=1" />
+  <link rel="stylesheet" href="../estilo.css?v=8" />
+</head>
+<body data-raiz="../../">
+  <a class="skip-link" href="#main" data-t="nav.saltar">Saltar al contenido</a>
+
+  <header class="topbar">
+    <a class="marca-ac" data-marca href="../../../index.html?d=papers" aria-label="Elegir otro diseño" title="Elegir otro diseño" data-ta="aria-label:marca.elegir; title:marca.elegir"></a>
+    <nav class="nav" aria-label="Secciones" data-ta="aria-label:nav.secciones">
+      <a class="nav__route" href="../index.html" data-t="nav.inicio">Inicio</a>
+      <a class="nav__route" href="../proyectos/index.html" data-t="nav.proyectos">Proyectos</a>
+      <a class="nav__route" href="../contacto/index.html" data-t="nav.contacto">Contacto</a>
+    </nav>
+    <div data-prefs></div>
+  </header>
+
+  <main id="main" class="main--center">
+    <!-- CONTACT -->
+    <section id="contact" class="section section--full section--contact hoja hoja--pila reveal">
+      <span class="hoja__lamina" aria-hidden="true" data-t="papers.lamina_seccion" data-v-n="01" data-v-total="01" data-v-seccion="@nav.contacto">LÁM. 01/01 · Contacto</span>
+      <div class="section__head">
+        <h2 class="section__title" data-t="nav.contacto">Contacto</h2>
+      </div>
+      <div class="section__body contact">
+        <p class="section__intro" data-t="contacto.pitch">¿Buscas a alguien para prácticas o un proyecto de desarrollo web, apps o automatización? Escríbeme y conversamos.</p>
+        <a class="btn btn--solid btn--lg" href="mailto:inquires@andreewcodes.dev">inquires@andreewcodes.dev</a>
+
+
+        <!-- What a remote recruiter needs to know before writing. -->
+        <div class="remote-badge" role="group" aria-label="Disponibilidad para trabajo remoto" data-ta="aria-label:estado.disponibilidad_aria">
+          <span class="remote-badge__label" data-t="estado.listo_remoto">Listo para remoto</span>
+          <span class="remote-badge__items">
+            <span class="chip chip--accent"><span class="chip__dot"></span> <span data-t="estado.remoto">Disponible para remoto</span></span>
+            <span class="chip">GMT-5</span>
+            <span class="chip"><span data-t="datos.ingles_fluido">Inglés fluido</span></span>
+            </span>
+        </div>
+
+        <div class="contact__links">
+          <a class="link-arrow" href="https://github.com/AndreewCore" rel="noopener">GitHub <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> AndreewCodes</span>
+  </footer>
+
+  <script src="../sitio.js?v=2"></script>
+  <nav class="rueda" data-rueda><div class="rueda__pista"></div></nav>
+  <script src="../../comun/opciones.js?v=15"></script>
+  <script src="../../comun/rueda.js?v=10"></script>
+  <script src="../actual.js?v=4"></script>
+</body>
+</html>

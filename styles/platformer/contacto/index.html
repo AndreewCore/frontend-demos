@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Design reached from inicio (/): kept out of search results so visitors land on inicio. -->
+  <meta name="robots" content="noindex, follow" />
+  <title data-t="titulo.pagina" data-v-pagina="@nav.contacto" data-v-diseno="@disenos.platformer">Contacto · Plataformero · AndreewCodes</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="../../../assets/fonts/pixelify-sans/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../assets/fonts/press-start-2p.css" />
+  <link rel="stylesheet" href="../../../assets/fonts/pixelify-sans.css" />
+  <link rel="stylesheet" href="../../comun/rueda.css?v=7" />
+  <link rel="stylesheet" href="../../comun/marca.css?v=1" />
+  <link rel="stylesheet" href="../../comun/preferencias.css?v=4" />
+  <link rel="stylesheet" href="../estilo.css?v=13" />
+  <script src="../../comun/textos.js?v=4"></script>
+  <script src="../../comun/preferencias.js?v=5"></script>
+  <script src="../../comun/marca.js?v=3"></script>
+</head>
+<body data-raiz="../../">
+
+<header class="top">
+  <div class="barra">
+    <a class="marca-ac" data-marca href="../../../index.html?d=platformer" aria-label="Elegir otro diseño" title="Elegir otro diseño" data-ta="aria-label:marca.elegir; title:marca.elegir"></a>
+    <nav class="secciones" aria-label="Secciones" data-ta="aria-label:nav.secciones"><a href="../index.html" data-t="nav.inicio">Inicio</a><a href="../proyectos/index.html" data-t="nav.proyectos">Proyectos</a><a class="on" aria-current="page" href="../contacto/index.html" data-t="nav.contacto">Contacto</a></nav><div data-prefs></div>
+  </div>
+</header>
+
+<main>
+  <!-- Short Carril: three frames, same engine as the home page (carril.js).
+       The .d elements are level scenery and aren't read. -->
+  <section class="carril" data-escena>
+    <div class="fijo">
+      <div class="pista">
+
+        <!-- HERO -->
+        <section class="cuadro hero" data-nombre="Contacto" data-ta="data-nombre:nav.contacto">
+          <h1><span data-t="contacto.hable">Hable</span><em data-t="contacto.mos">mos.</em></h1>
+          <p class="lede" data-t="contacto.pitch">¿Buscas a alguien para prácticas o un proyecto de desarrollo web, apps o automatización? Escríbeme y conversamos.</p>
+          <a class="btn btn-lg" href="mailto:inquires@andreewcodes.dev">inquires@andreewcodes.dev</a>
+          <p class="pista-aviso" aria-hidden="true" data-t="platformer.desliza">Desliza ↓ · el carril avanza →</p>
+          <div class="d fila en-aire" style="right:10%; --alto:190px" aria-hidden="true"><svg class="q" viewBox="0 0 16 16"><use href="#s-q"/></svg><svg viewBox="0 0 16 16"><use href="#s-ladrillo"/></svg><svg class="q" viewBox="0 0 16 16"><use href="#s-q"/></svg></div>
+          <svg class="d moneda en-aire" style="right:calc(10% + 55px); --alto:250px" viewBox="0 0 8 14" aria-hidden="true"><use href="#s-moneda"/></svg>
+          <svg class="d arbusto en-suelo" style="right:28%" viewBox="0 0 72 24" aria-hidden="true"><use href="#s-arbusto"/></svg>
+        </section>
+
+        <!-- AVAILABILITY -->
+        <section class="cuadro remoto" data-nombre="Disponibilidad" aria-label="Disponibilidad para trabajo remoto" data-ta="data-nombre:datos.disponibilidad; aria-label:estado.disponibilidad_aria">
+          <div class="panel">
+            <p class="etiqueta" data-t="estado.listo_remoto">Listo para remoto</p>
+            <ul class="grandes">
+              <li class="on" data-t="estado.remoto">Disponible para remoto</li>
+              <li>GMT-5</li>
+              <li data-t="datos.ingles_fluido">Inglés fluido</li>
+            </ul>
+            <ul class="chips">
+              <li data-t="datos.buscando">Buscando prácticas · 2027</li><li data-t="perfil.carrera">Ing. en Computación</li>
+            </ul>
+          </div>
+          <div class="d tubo en-suelo" style="right:0; --alto:120px" aria-hidden="true"></div>
+        </section>
+
+        <!-- CHANNELS -->
+        <section class="cuadro final" data-nombre="Canales" data-ta="data-nombre:contacto.canales">
+          <div class="panel">
+            <h2><em data-t="contacto.canales">Canales</em></h2>
+            <ul class="canales">
+              <li><span data-t="contacto.correo">Correo</span><a href="mailto:inquires@andreewcodes.dev">inquires@andreewcodes.dev</a></li>
+              <li><span>GitHub</span><a href="https://github.com/AndreewCore" rel="noopener">AndreewCore →</a></li>
+              <li><span data-t="stack.trabajo">Trabajo</span><a href="../proyectos/index.html"><span data-t="proyectos.ver">Ver proyectos</span> <span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+          <div class="d meta en-suelo" aria-hidden="true"><svg viewBox="0 0 420 220"><use href="#s-meta"/></svg><svg class="koopa" viewBox="0 0 16 25"><use href="#s-koopa"/></svg></div>
+        </section>
+      </div>
+
+      <div class="tira" aria-hidden="true">
+        <span>AndreewCodes</span>
+        <span class="tira-centro"><span class="tira-actual" data-t="platformer.marcador" data-v-i="01" data-v-total="03" data-v-seccion="@nav.contacto">01 / 03 · Contacto</span><span class="progreso"><i></i></span></span>
+        <span>GMT-5</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 AndreewCodes</span>
+  <span data-t="estado.remoto_zona">Disponible para remoto · GMT-5</span>
+</footer>
+
+<nav class="rueda" data-rueda><div class="rueda__pista"></div></nav>
+<script src="../../comun/opciones.js?v=15"></script>
+<script src="../../comun/rueda.js?v=10"></script>
+<script src="../../comun/avance.js?v=3"></script>
+<script src="../carril.js?v=7"></script>
+</body>
+</html>

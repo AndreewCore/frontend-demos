@@ -1,0 +1,253 @@
+/* C · Proyectos primero — a technical drawing: name in the bar and a project viewer. */
+:root { --bg: #1a1c1f; --s: #212428; --l: rgba(242,243,244,.28); --lf: rgba(242,243,244,.07); --i: #f2f3f4; --m: #a8adb4; --acc: #5aa8d8; --tinta: #06202e; --ok: #7ff0c8; --btn-hover: #fff; --btn-hover-fg: var(--tinta); color-scheme: dark;
+  --papel-grafica: #fff; --barrido: #5aa8d8;
+}
+/* Light: blueprint paper, near-black ink and the deepest blue so white text on it reads. */
+:root[data-theme="light"] { --bg: #f1f3f5; --s: #ffffff; --l: rgba(20,23,26,.3); --lf: rgba(20,23,26,.07); --i: #14171a; --m: #555b63; --acc: #1f6f9f; --tinta: #ffffff; --ok: #1a9e70; --btn-hover: #14171a; --btn-hover-fg: #ffffff; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { color: var(--i); font-family: "IBM Plex Sans", system-ui, sans-serif; line-height: 1.5; background-color: var(--bg); background-image: linear-gradient(var(--lf) 1px, transparent 1px), linear-gradient(90deg, var(--lf) 1px, transparent 1px); background-size: 32px 32px; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--acc); }
+.d { font-family: "Bricolage Grotesque", sans-serif; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+.lbl { font: 500 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .14em; color: var(--m); }
+
+.top { display: flex; align-items: center; gap: 24px; min-height: 72px; padding: 0 64px; border-bottom: 1.5px solid var(--i); background: var(--bg); flex-wrap: wrap; }
+.top .marca-ac { --marca-tam: 40px; }
+.estado { display: inline-flex; align-items: center; gap: 8px; font: 500 12px "IBM Plex Mono", monospace; padding: 6px 10px; border: 1px solid var(--l); }
+.estado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.navc { display: flex; gap: 24px; margin-left: auto; }
+.navc a { font: 500 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--m); text-decoration: none; height: 72px; display: inline-flex; align-items: center; border-bottom: 3px solid transparent; }
+.navc a:hover { color: var(--i); }
+.navc a.on { color: var(--i); border-bottom-color: var(--acc); }
+.top [data-prefs] { --p-radius: 0; --p-fg: var(--i); --p-line: var(--l); --p-hover-bg: var(--acc); --p-hover-fg: var(--tinta); --p-font: "IBM Plex Mono", monospace; }
+
+.cuerpo { padding: 0 64px; flex: 1; }
+[data-rueda] { --r-bg: var(--bg); --r-fg: var(--i); --r-muted: var(--m); --r-acc: var(--acc); --r-line: var(--i); --r-border: 1.5px; --r-radius: 0; --r-font: "IBM Plex Mono", monospace; --r-size: 11px; --r-btn-bg: var(--acc); --r-btn-fg: var(--tinta); --r-btn-radius: 0; }
+.secs { display: flex; flex-direction: column; gap: 40px; padding: 48px 0 64px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; font: 600 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; background: var(--acc); color: var(--tinta); border: 1.5px solid var(--acc); white-space: nowrap; }
+.btn:hover { background: var(--btn-hover); border-color: var(--btn-hover); color: var(--btn-hover-fg); }
+.ghost { background: transparent; color: var(--i); border-color: var(--i); }
+.part { font: 500 12px "IBM Plex Mono", monospace; padding: 6px 10px; border: 1px solid var(--l); background: var(--bg); white-space: nowrap; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.box { position: relative; border: 1.5px solid var(--i); background: var(--bg); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; }
+.hero h1 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; max-width: 820px; margin-top: 16px; }
+.hero .lbl { color: var(--acc); }
+
+.visor { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.lista { border-right: 1.5px solid var(--i); display: flex; flex-direction: column; }
+.lista-cab { padding: 16px 20px; border-bottom: 1.5px solid var(--i); display: flex; justify-content: space-between; }
+.lista-cab a { font: 500 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
+.row { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 16px 20px; border: 0; border-bottom: 1px solid var(--l); background: transparent; color: var(--m); cursor: pointer; font: inherit; }
+.row:hover { color: var(--i); }
+.row[aria-selected="true"] { background: var(--acc); color: var(--tinta); }
+.row .mono { font-size: 10px; letter-spacing: .12em; opacity: .8; }
+.row .d { font-size: 20px; font-weight: 700; }
+.panel { padding: 28px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.panel[hidden] { display: none; }
+.media { aspect-ratio: 16 / 9; display: grid; place-items: center; border: 1px solid var(--l); overflow: hidden; font: 500 12px "IBM Plex Mono", monospace; color: var(--m); background-image: linear-gradient(45deg, transparent 49.7%, var(--l) 49.7%, var(--l) 50.3%, transparent 50.3%), linear-gradient(-45deg, transparent 49.7%, var(--l) 49.7%, var(--l) 50.3%, transparent 50.3%); }
+.media span { background: var(--bg); padding: 6px 10px; }
+.media video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.panel-txt { display: flex; flex-direction: column; gap: 14px; }
+.panel-txt .lbl { color: var(--acc); }
+.panel-txt h2 { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.panel-txt p { color: var(--m); }
+
+.materiales { padding: 20px 0 4px; }
+.materiales .lbl { padding: 0 24px; }
+.materiales .cinta { --c-fg: var(--i); --c-muted: var(--m); --c-line: var(--l); --c-font: "IBM Plex Mono", monospace; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.gh { padding: 24px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: var(--m); }
+.ghchart { width: 100%; display: block; background: var(--papel-grafica); padding: 8px; }
+/* In dark mode the SVG's white box broke the drawing: it's inverted and its hue restored. */
+:root:not([data-theme="light"]) .ghchart { background: transparent; padding: 0; filter: invert(1) hue-rotate(180deg) brightness(.92); }
+.gh-mas { font-size: 12px; }
+.contacto { padding: 24px; display: flex; flex-direction: column; gap: 14px; border-color: var(--acc); }
+.contacto .lbl { color: var(--acc); }
+.contacto .btn { margin-top: auto; text-transform: none; letter-spacing: 0; justify-content: center; }
+/* Subpages: each project is a detail sheet and contact is a spec sheet. */
+.hero nav .part { color: var(--i); text-decoration: none; }
+.hero nav .part:hover { border-color: var(--acc); color: var(--acc); }
+.detalle { scroll-margin-top: 24px; }
+.ficha-cab { padding: 16px 24px; border-bottom: 1.5px solid var(--i); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ficha-cab .lbl { color: var(--acc); }
+.ficha dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Each cell draws its right and bottom border: the grid comes out without double borders. */
+.ficha dl > div { padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; border-right: 1px solid var(--l); border-bottom: 1px solid var(--l); min-width: 0; }
+.ficha dl > div:nth-child(3n + 1) { border-right: 0; }
+.ficha dl > div:nth-last-child(-n + 3) { border-bottom: 0; }
+.ficha .ancha { grid-column: 1 / -1; }
+.ficha dd { font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
+.ficha dd a { color: var(--i); text-decoration: none; }
+.ficha dd a:hover { color: var(--acc); }
+.ficha .ancha dd { font-size: clamp(22px, 3vw, 36px); }
+
+/* Footer as a title block: author, drawing, sheet and year, all real data. */
+.pie { padding: 0 64px 32px; }
+.cajetin { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr); border: 1.5px solid var(--i); background: var(--bg); margin: 0; }
+.cajetin > div { padding: 10px 16px; border-left: 1px solid var(--l); min-width: 0; }
+.cajetin > div:first-child { border-left: 0; }
+.cajetin dt { font: 500 10px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .14em; color: var(--m); }
+.cajetin dd { margin: 2px 0 0; font: 600 13px "IBM Plex Mono", monospace; color: var(--i); overflow-wrap: anywhere; }
+.cajetin a { color: var(--acc); text-decoration: none; }
+.cajetin a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .top, .cuerpo, .pie { padding-inline: 16px; }
+  /* Two fixed rows: record, status and settings on top; the sections below. It used to break into three. */
+  .top { padding-block: 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px 12px; }
+  .top [data-prefs] { grid-column: 3; grid-row: 1; }
+  .estado { grid-column: 2; grid-row: 1; justify-self: start; font-size: 11px; padding: 5px 8px; }
+  .navc { grid-column: 1 / -1; grid-row: 2; margin: 0; gap: 16px; }
+  .navc a { height: auto; padding: 4px 0; border-bottom-width: 2px; }
+  .cajetin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cajetin > div { border-left: 0; border-top: 1px solid var(--l); }
+  .cajetin > div:nth-child(-n + 2) { border-top: 0; }
+  .cajetin > div:nth-child(even) { border-left: 1px solid var(--l); }
+  .cajetin .ancha { grid-column: 1 / -1; border-left: 0 !important; }
+  .hero { grid-template-columns: 1fr; gap: 24px; }
+  .visor { grid-template-columns: minmax(0, 1fr); }
+  .lista { min-width: 0; }
+  .lista { border-right: 0; border-bottom: 1.5px solid var(--i); }
+  /* Horizontal selector: once you pick, the panel is already in view without scrolling. */
+  .visor [role="tablist"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .visor [role="tablist"]::-webkit-scrollbar { display: none; }
+  .visor .row { flex: none; width: auto; padding: 12px 16px; border-bottom: 0; border-right: 1px solid var(--l); scroll-snap-align: start; }
+  .visor .row .d { font-size: 16px; white-space: nowrap; }
+  .lista-cab { padding: 12px 16px; }
+  .panel, .dos, .ficha dl { grid-template-columns: 1fr; }
+  .ficha dl > div { border-right: 0; }
+  .ficha dl > div:not(:last-child) { border-bottom: 1px solid var(--l); }
+  .panel { padding: 20px; }
+}
+
+/* ================= Factory: the viewer as an assembly line ================= */
+/* The colors are the drawing's; only the parts change: rail, arm, belt. */
+.estacion { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+/* Gantry rail: the arm hangs from it and slides along. The diagonal stripes
+   are the machine-zone warning, in blue instead of yellow. */
+.riel {
+  position: absolute; left: 0; right: 0; top: 14px; height: 10px; z-index: 2;
+  border-top: 1.5px solid var(--i); border-bottom: 1.5px solid var(--i);
+  background: repeating-linear-gradient(-45deg, var(--acc) 0 8px, transparent 8px 16px);
+}
+/* Machine indicator light: on while the arm is working. */
+.baliza { position: absolute; top: 34px; left: 16px; width: 10px; height: 10px; border: 1.5px solid var(--i); border-radius: 50%; z-index: 3; }
+.estacion.trabajando .baliza { background: var(--acc); box-shadow: 0 0 10px 2px var(--acc); animation: baliza .35s steps(2) infinite; }
+@keyframes baliza { 50% { opacity: .3; } }
+.brazo { position: absolute; left: 0; top: 0; width: 100%; height: 200px; z-index: 4; pointer-events: none; overflow: visible; }
+.brazo .pieza { fill: var(--bg); stroke: var(--i); stroke-width: 1.5; }
+.brazo .acento { fill: var(--acc); stroke: var(--i); stroke-width: 1.5; }
+.brazo .eje { fill: var(--bg); stroke: var(--acc); stroke-width: 2; }
+.brazo .chispa { fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+
+.paneles { position: relative; flex: 1; padding-top: 128px; }
+.paneles .panel { background: var(--bg); }
+/* During the change, the outgoing panel overlaps the incoming one. */
+.paneles .panel.saliendo { position: absolute; left: 0; right: 0; top: 128px; }
+
+/* Conveyor belt: rollers and a moving band. */
+.transportadora { position: relative; height: 22px; margin: 0 28px 20px; border: 1.5px solid var(--i); border-radius: 11px; overflow: hidden; }
+.transportadora i { position: absolute; inset: 3px 10px; background: repeating-linear-gradient(90deg, var(--l) 0 2px, transparent 2px 18px); animation: banda 2.4s linear infinite; }
+.estacion.trabajando .transportadora i { animation-duration: .35s; }
+@keyframes banda { to { background-position: -40px 0; } }
+
+/* Welding: a light sweep crosses the demo when the arm touches it. */
+.media { position: relative; }
+.media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--barrido) 55%, transparent) 48%, #fff 50%, color-mix(in srgb, var(--barrido) 55%, transparent) 52%, transparent); transform: translateX(-110%); opacity: 0; }
+.media.soldando::after { animation: soldar .55s ease-out; }
+@keyframes soldar { from { transform: translateX(-110%); opacity: 1; } to { transform: translateX(110%); opacity: 1; } }
+
+/* Auto-advance: the active row fills like a progress bar. */
+.visor .row { position: relative; }
+.visor .row[aria-selected="true"]::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: var(--tinta); opacity: .55; transform-origin: left; transform: scaleX(0);
+  animation: turno var(--turno, 7s) linear forwards;
+}
+.visor.pausa .row[aria-selected="true"]::after { animation-play-state: paused; }
+.visor.manual .row[aria-selected="true"]::after { display: none; }
+@keyframes turno { to { transform: scaleX(1); } }
+
+/* ================= Sketch instead of a demo ================= */
+/* A sketch of the interface with its label: it says what the project is without inventing screenshots. */
+.esquema { display: grid; grid-template-rows: 1fr auto; place-items: stretch; background-image: none; padding: 18px; gap: 14px; }
+.esq-ventana {
+  position: relative; border: 1.5px solid var(--i); display: grid;
+  grid-template: 18px 1fr 1fr / 28% 1fr 1fr; gap: 8px; padding: 0 10px 10px;
+  background-image: linear-gradient(var(--lf) 1px, transparent 1px), linear-gradient(90deg, var(--lf) 1px, transparent 1px); background-size: 12px 12px;
+}
+.esq-ventana b { grid-column: 1 / -1; margin: 0 -10px; border-bottom: 1.5px solid var(--i); background: radial-gradient(circle at 10px 50%, var(--acc) 3px, transparent 3.5px), radial-gradient(circle at 22px 50%, var(--l) 3px, transparent 3.5px); }
+.esq-ventana i { border: 1px dashed var(--l); }
+.esq-ventana i:first-of-type { grid-row: 2 / 4; border-style: solid; border-color: var(--acc); }
+.esq-ventana u { grid-column: 2 / -1; border: 1px solid var(--l); background: repeating-linear-gradient(var(--l) 0 1px, transparent 1px 8px); }
+.esq-rotulo { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; border-top: 1px solid var(--l); padding-top: 10px; }
+.esq-rotulo .d { font-size: 18px; font-weight: 800; color: var(--i); }
+.esq-rotulo .mono { font-size: 11px; color: var(--m); }
+.esq-estado { margin-left: auto; color: var(--acc) !important; }
+.detalle .esquema { aspect-ratio: 16 / 10; }
+
+/* ================= Drawing: registration marks, dimensions and stroke ================= */
+/* Crosses at each box's corners, like the crop marks on a printed drawing. */
+.box::before {
+  content: ""; position: absolute; inset: -9px; pointer-events: none;
+  --c: var(--acc);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 4px / 9px 1px, linear-gradient(var(--c), var(--c)) 4px 0 / 1px 9px,
+    linear-gradient(var(--c), var(--c)) 100% 4px / 9px 1px, linear-gradient(var(--c), var(--c)) calc(100% - 4px) 0 / 1px 9px,
+    linear-gradient(var(--c), var(--c)) 0 calc(100% - 4px) / 9px 1px, linear-gradient(var(--c), var(--c)) 4px 100% / 1px 9px,
+    linear-gradient(var(--c), var(--c)) 100% calc(100% - 4px) / 9px 1px, linear-gradient(var(--c), var(--c)) calc(100% - 4px) 100% / 1px 9px;
+  background-repeat: no-repeat;
+}
+
+/* Figure-less vertical dimension line to the left of each box: marks its height as on a drawing. */
+.cota { position: absolute; left: -34px; top: 0; bottom: 0; width: 9px; pointer-events: none; transform-origin: top; }
+.cota::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; border-left: 1px solid var(--m); }
+.cota::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--m), var(--m)) 0 0 / 9px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) 0 100% / 9px 1px no-repeat;
+}
+.cota i { position: absolute; left: 1px; width: 7px; height: 7px; border: solid var(--m); border-width: 1px 0 0 1px; }
+.cota i:first-child { top: 1px; transform: rotate(45deg); }
+.cota i:last-child { bottom: 1px; transform: rotate(-135deg); }
+
+/* Plotter: planos.js marks the boxes on entry; an SVG draws the border and the content appears afterwards. */
+.trazo { position: absolute; left: -1.5px; top: -1.5px; width: calc(100% + 3px); height: calc(100% + 3px); pointer-events: none; overflow: hidden; z-index: 5; }
+.trazo rect { fill: none; stroke: var(--trazo, var(--i)); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.box.por-trazar { border-color: transparent; }
+.box.por-trazar > :not(.trazo):not(.cota) { opacity: 0; }
+.box.por-trazar::before { opacity: 0; }
+.box.trazando .trazo rect { animation: trazar 1s cubic-bezier(.6, 0, .3, 1) forwards; }
+.box.trazando > :not(.trazo):not(.cota) { opacity: 1; transition: opacity .5s ease .7s; }
+.box.trazando::before { opacity: 1; transition: opacity .3s ease .9s; }
+.box.por-trazar .cota { transform: scaleY(0); }
+.box.trazando .cota { transform: none; transition: transform .9s cubic-bezier(.6, 0, .3, 1) .2s; }
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+
+@media (max-width: 1100px) { .cota { display: none; } }
+@media (max-width: 900px) {
+  .paneles { padding-top: 116px; }
+  .paneles .panel.saliendo { top: 116px; }
+  .transportadora { margin: 0 20px 16px; }
+  .box::before { inset: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transportadora i, .estacion.trabajando .baliza { animation: none; }
+  .visor .row[aria-selected="true"]::after { display: none; }
+}
+.brazo .chispa { transform-box: fill-box; transform-origin: 50% 0; }
+/* The contact box is blue: so is its stroke. */
+.contacto { --trazo: var(--acc); }
+/* In a row of two, the second box's dimension line would fall inside the first. */
+.dos > .box + .box .cota { display: none; }
+
+/* ---------- Light mode ---------- */
+/* html.ligero (comun/preferencias.js): on slow devices this design drops its
+   costliest effects and keeps its look. */
+/* The belt animates background-position (repainted every frame): it only runs while a station works. */
+html.ligero .transportadora i { animation-play-state: paused; }
+html.ligero .estacion.trabajando .transportadora i { animation-play-state: running; }

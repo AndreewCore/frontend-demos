@@ -1,0 +1,329 @@
+/* H · Escaparate — the Cloth to Go landing page with the CV content and
+   AndreewCodes' blues: a full-screen dark hero with a video that fades out to
+   the left, the design wheel as the header, a facts band and featured projects. */
+:root {
+  --bg: #e9ecf1; --card: #f4f6f9; --ink: #161a23; --muted: #5a6172;
+  --accent: #3d4dff; --accent-soft: #dfe3ff; --cta: #3d4dff; --cta-strong: #1f2bb0;
+  --line: #c7cdd8; --shadow: 0 18px 40px -12px rgba(22,26,35,.28);
+  --radius: 16px; --head-h: 64px;
+  /* The hero is dark in both themes: it's the video's backdrop. */
+  --hero: #0a0e1a; --hero-ink: #e7e9f3; --hero-soft: #c9d0ea; --hero-dim: #9aa1bd; --hero-acc: #aab4ff;
+  --f-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: light;
+  --blanco: #fff; --vivo: #5be49b; --estado-ok: #1fb56b; --estado-pronto: #e0a526;
+  --ventana: #141a2b; --ventana-punto: #2f3750; --semaforo-rojo: #ff6159; --semaforo-ambar: #ffbd2e; --semaforo-verde: #28c941;
+}
+/* Dark: turned on by comun/preferencias.js (stored choice or the system theme). */
+:root[data-theme="dark"] {
+  --bg: #0f1218; --card: #171b24; --ink: #e7e9f3; --muted: #9aa1bd;
+  --accent: #7c88ff; --accent-soft: #1f2540; --cta: #3d4dff; --cta-strong: #5563ff;
+  --line: #2a313f; --shadow: 0 18px 40px -12px rgba(0,0,0,.7);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-display); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.1; font-family: var(--f-display); }
+section[id] { scroll-margin-top: calc(var(--head-h) + 8px); }
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Mono label that numbers each section, like a code index. */
+.eyebrow { margin: 0 0 8px; font: 500 12px/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+/* ---------------- Header ---------------- */
+.top {
+  position: sticky; top: 0; z-index: 30; height: var(--head-h);
+  display: flex; align-items: center; padding: 0 28px;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+          backdrop-filter: blur(12px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+  transition: background .3s ease, border-color .3s ease;
+}
+.top .marca-ac { --marca-tam: 38px; margin-right: 16px; }
+/* It floats over the hero; escaparate.js makes it solid once you pass it. The
+   dark gradient is what keeps the header readable when the video scrolls light code behind it. */
+.top.over {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hero) 90%, transparent), color-mix(in srgb, var(--hero) 55%, transparent) 60%, transparent);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+.top [data-prefs] { margin-left: auto; --p-fg: var(--ink); --p-line: var(--line); --p-hover-bg: var(--cta); --p-hover-fg: var(--blanco); --p-font: var(--f-mono); }
+.top.over [data-prefs] { --p-fg: var(--hero-ink); --p-line: color-mix(in srgb, var(--hero-ink) 35%, transparent); --p-hover-bg: var(--hero-ink); --p-hover-fg: var(--hero); }
+[data-rueda] {
+  --r-bg: var(--card); --r-fg: var(--ink); --r-muted: var(--muted); --r-acc: var(--accent); --r-line: var(--line);
+  --r-radius: 999px; --r-font: var(--f-mono); --r-size: 12.5px;
+  --r-btn-bg: var(--cta); --r-btn-fg: var(--blanco); --r-btn-radius: 999px;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-solid, .btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; border-radius: 999px; padding: 12px 24px;
+  font: 600 14px/1.2 var(--f-mono); letter-spacing: .02em; cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s, transform .2s var(--ease), box-shadow .2s;
+}
+.btn-solid { background: var(--cta); color: var(--blanco); border: 1px solid var(--cta); box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--cta) 70%, transparent); }
+.btn-solid:hover { background: var(--cta-strong); border-color: var(--cta-strong); transform: translateY(-2px); }
+.btn-ghost { background: transparent; border: 1px solid color-mix(in srgb, var(--hero-ink) 40%, transparent); color: var(--hero-ink); }
+.btn-ghost:hover { border-color: var(--blanco); color: var(--blanco); background: rgba(255,255,255,.06); transform: translateY(-2px); }
+.btn-solid:active, .btn-ghost:active { transform: translateY(0) scale(.97); }
+
+/* ---------------- Hero ---------------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  /* Slides under the header so the transparent header shows the video. */
+  margin-top: calc(-1 * var(--head-h));
+  min-height: 100vh; min-height: 100svh;
+  display: grid; align-items: center;
+  background: var(--hero); color: var(--hero-ink);
+}
+.hero-bg {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 68%; z-index: -2;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 26%, #000 62%), linear-gradient(0deg, transparent 0%, #000 22%);
+          mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 26%, #000 62%), linear-gradient(0deg, transparent 0%, #000 22%);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+}
+/* The video's code starts at the left of the frame: anchoring it there keeps
+   the crop from landing on the nearly empty end of the lines. */
+.hero-bg video { width: 100%; height: 100%; object-fit: cover; object-position: left center; display: block; }
+/* Veil: the text doesn't depend on which frame is playing. The blue glow in
+   the corner ties the video to the brand palette. */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 50% 60% at 88% 78%, color-mix(in srgb, var(--cta) 28%, transparent), transparent 70%),
+    linear-gradient(90deg, color-mix(in srgb, var(--hero) 95%, transparent) 0%, color-mix(in srgb, var(--hero) 75%, transparent) 40%, color-mix(in srgb, var(--hero) 15%, transparent) 72%, color-mix(in srgb, var(--hero) 35%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--hero) 80%, transparent) 0%, transparent 40%);
+}
+/* A very faint dot grid over the flat area: texture without competing with the text. */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hero-acc) 14%, transparent) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 45% 70% at 15% 55%, #000, transparent 75%);
+          mask-image: radial-gradient(ellipse 45% 70% at 15% 55%, #000, transparent 75%);
+}
+.hero-in { position: relative; max-width: 1180px; width: 100%; margin: 0 auto; padding: calc(var(--head-h) + 56px) 28px 96px; }
+.hero-copy { max-width: 640px; }
+.hero .eyebrow { color: var(--hero-acc); display: flex; align-items: center; gap: 10px; }
+.hero .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+
+.lockup { margin: 0 0 10px; font-size: clamp(48px, 8.4vw, 104px); font-weight: 800; font-style: italic; letter-spacing: -.035em; line-height: .86; }
+.lockup b { color: var(--hero-acc); }
+
+.lede { margin: 22px 0 0; font-size: 18px; line-height: 1.55; color: var(--hero-soft); max-width: 48ch; }
+.hero-cta { margin-top: 30px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* Quick facts on a glass strip: they separate the hero from the rest without another box. */
+.hero-perks {
+  list-style: none; display: inline-flex; flex-wrap: wrap; margin: 38px 0 0; padding: 0;
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); border-radius: 14px;
+  background: color-mix(in srgb, var(--hero) 45%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.hero-perks li { display: flex; flex-direction: column; gap: 2px; padding: 12px 20px; }
+.hero-perks li + li { border-left: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); }
+.hero-perks b { font-size: 16px; font-weight: 700; color: var(--hero-ink); }
+.hero-perks li > span { font: 400 11.5px/1.4 var(--f-mono); letter-spacing: .04em; color: var(--hero-dim); }
+.punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--vivo); margin-right: 8px; vertical-align: 2px; animation: late 2.4s ease-out infinite; }
+@keyframes late { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vivo) 60%, transparent); } 80%, 100% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--vivo) 0%, transparent); } }
+
+/* A hint that the page continues: a line that drops down in a loop. */
+.bajar {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font: 500 11px var(--f-mono); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--hero-dim); text-decoration: none;
+}
+.bajar::after { content: ""; width: 1px; height: 38px; background: linear-gradient(var(--hero-acc), transparent); transform-origin: top; animation: baja 2s var(--ease) infinite; }
+.bajar:hover { color: var(--hero-ink); }
+@keyframes baja { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------------- Facts band ---------------- */
+.band { background: var(--card); border-bottom: 1px solid var(--line); position: relative; }
+/* Blue edge on top: it carries the hero's accent and marks the cut into the content. */
+.band::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--cta), var(--hero-acc) 50%, var(--cta)); }
+.band ol { max-width: 1180px; margin: 0 auto; padding: 30px 28px; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.band li { display: flex; flex-direction: column; gap: 4px; padding: 4px 24px; }
+.band li:first-child { padding-left: 0; }
+.band li + li { border-left: 1px solid var(--line); }
+.band .n { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.band li > span { font: 500 12px/1.4 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------------- Sections ---------------- */
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+.sec-head h2, .sec-head h1 { margin: 0; font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; letter-spacing: -.025em; }
+.ver-mas { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; border-radius: 999px; padding: 9px 18px; font: 500 13px var(--f-mono); transition: border-color .2s, color .2s, gap .2s var(--ease); }
+.ver-mas:hover { border-color: var(--accent); color: var(--accent); gap: 12px; }
+
+.proyectos { max-width: 1180px; margin: 0 auto; padding: 64px 28px 24px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* A window frame around the demo: it sells it as a real app and gives it a
+   bar to hold the address, instead of covering the video with labels. */
+.ph { background: var(--hero); border-bottom: 1px solid var(--line); }
+.ventana { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: var(--ventana); }
+.ventana i { width: 9px; height: 9px; border-radius: 50%; background: var(--ventana-punto); }
+.ventana i:first-child { background: var(--semaforo-rojo); }
+.ventana i:nth-child(2) { background: var(--semaforo-ambar); }
+.ventana i:nth-child(3) { background: var(--semaforo-verde); }
+.ventana span { flex: 1; min-width: 0; margin-left: 10px; padding: 2px 10px; border-radius: 6px; background: rgba(255,255,255,.06); font: 400 11px/1.5 var(--f-mono); color: var(--hero-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pantalla { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--accent-soft); }
+.pantalla video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
+.card:hover .pantalla video { transform: scale(1.03); }
+
+.card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.015em; }
+.estado { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font: 500 11px/1.4 var(--f-mono); letter-spacing: .04em; color: var(--muted); }
+.estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--estado-ok); }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.meta { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 2px; }
+.meta span { font: 500 11.5px/1.5 var(--f-mono); color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; }
+/* Buttons stuck to the bottom: they line up across cards even when the text varies. */
+.botones { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+.cta-btn { flex: 1; display: inline-flex; justify-content: center; align-items: center; gap: 6px; text-decoration: none; border-radius: 10px; padding: 10px 12px; background: var(--cta); color: var(--blanco); border: 1px solid var(--cta); font: 600 13px/1.2 var(--f-mono); transition: background-color .2s, border-color .2s, color .2s; }
+.cta-btn:hover { background: var(--cta-strong); border-color: var(--cta-strong); }
+.cta-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.cta-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------------- Stack and activity ---------------- */
+.sobre { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 64px; }
+.sobre-in, .contacto-in { max-width: 1180px; margin: 0 auto; padding: 64px 28px; }
+.sobre-cards { display: grid; gap: 22px; }
+.sobre-cards > * { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.caja-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px 0; }
+.caja-head h3 { margin: 0; font: 600 12px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.caja-head span { font: 500 12px var(--f-mono); color: var(--accent); }
+.cinta-card { padding-bottom: 6px; }
+.cinta-card .cinta { --c-fg: var(--ink); --c-muted: var(--muted); --c-line: var(--line); --c-font: var(--f-mono); }
+/* At full width the calendar reads in full, instead of being tiny in half a column. */
+.gh { display: block; text-decoration: none; color: inherit; transition: border-color .25s, box-shadow .25s; }
+.gh:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.gh-chart { padding: 18px 22px 22px; overflow-x: auto; }
+.ghchart { width: 100%; min-width: 640px; display: block; }
+/* ghchart's SVG paints days without activity in white; in dark mode it's
+   inverted and the hue is restored with hue-rotate so blue stays blue. */
+[data-theme="dark"] .ghchart { filter: invert(1) hue-rotate(180deg) brightness(.9); }
+
+/* ---------------- Contact ---------------- */
+/* A dark close like the hero: the page starts and ends in the same tone. */
+.cta-final { max-width: 1180px; margin: 0 auto; padding: 72px 28px; }
+.cta-caja {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 24px; padding: clamp(36px, 6vw, 64px);
+  background: var(--hero); color: var(--hero-ink);
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end;
+}
+.cta-caja::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 90% at 100% 0%, color-mix(in srgb, var(--cta) 45%, transparent), transparent 70%),
+    radial-gradient(circle, color-mix(in srgb, var(--hero-acc) 12%, transparent) 1px, transparent 1.4px) 0 0 / 22px 22px;
+}
+.cta-caja .eyebrow { color: var(--hero-acc); }
+/* In dark mode the page and box backgrounds nearly match: the border separates them. */
+[data-theme="dark"] .cta-caja { border: 1px solid #262d45; }
+.cta-caja h2 { margin: 0; font-size: clamp(36px, 5.6vw, 72px); font-weight: 800; font-style: italic; letter-spacing: -.035em; line-height: .9; }
+.cta-caja h2 b { color: var(--hero-acc); }
+.cta-caja p { margin: 16px 0 0; color: var(--hero-soft); max-width: 44ch; }
+.cta-acciones { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.cta-acciones .btn-solid, .cta-acciones .btn-ghost { justify-content: center; }
+.correo { font: 500 13px var(--f-mono); color: var(--hero-dim); text-align: center; overflow-wrap: anywhere; }
+
+.contacto-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.contacto-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; transition: border-color .2s; }
+.contacto-list li:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.contacto-list b { font: 600 11.5px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.contacto-list span, .contacto-list a { color: var(--ink); font-size: 18px; font-weight: 600; overflow-wrap: anywhere; text-decoration: none; }
+.contacto-list a:hover { color: var(--accent); }
+
+/* Copy button: the email gets copied more often than used through mailto. */
+.copiar { cursor: pointer; }
+.copiar.hecho { border-color: var(--vivo); color: var(--vivo); }
+
+/* ---------------- Subpages (projects and contact) ---------------- */
+/* Short hero without video: a blue glow takes its place on the right. */
+.hero.corta { min-height: 0; background: radial-gradient(ellipse 60% 90% at 85% 40%, color-mix(in srgb, var(--cta) 35%, transparent), transparent 70%), var(--hero); }
+.hero.corta::after { display: none; }
+.hero.corta .hero-in { padding-bottom: 64px; }
+/* Pending demo: "under construction" stripes instead of a plain gap. */
+.pantalla .vacio {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 500 12px var(--f-mono); letter-spacing: .06em; color: var(--muted);
+  background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--accent) 10%, transparent) 14px 15px), var(--accent-soft);
+}
+.estado.codigo::before { background: var(--muted); }
+.estado.pronto::before { background: var(--estado-pronto); }
+.cta-btn.apagado { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-weight: 500; cursor: default; }
+
+/* ---------------- Footer ---------------- */
+.foot { border-top: 1px solid var(--line); background: var(--card); }
+.foot-in { max-width: 1180px; margin: 0 auto; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; font: 400 13px var(--f-mono); color: var(--muted); }
+.foot b { font-family: var(--f-display); font-size: 15px; font-weight: 800; font-style: italic; color: var(--ink); }
+.foot b em { color: var(--accent); font-style: inherit; }
+.foot nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.foot nav a { color: var(--muted); text-decoration: none; }
+.foot nav a:hover { color: var(--accent); }
+
+/* ---------------- Reveal on scroll ---------------- */
+/* escaparate.js adds .visto when it enters the screen; without JS .revela isn't added and everything shows. */
+.revela { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--retardo, 0ms); }
+.revela.visto { opacity: 1; transform: none; }
+
+@media (max-width: 1000px) {
+  .hero-in { padding: calc(var(--head-h) + 36px) 20px 88px; }
+  /* In a single column the video fills the whole background and the fade becomes vertical. */
+  .hero-bg {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(0deg, transparent 2%, rgba(0,0,0,.6) 26%, #000 60%);
+            mask-image: linear-gradient(0deg, transparent 2%, rgba(0,0,0,.6) 26%, #000 60%);
+  }
+  .hero::after { background: linear-gradient(0deg, color-mix(in srgb, var(--hero) 96%, transparent) 18%, color-mix(in srgb, var(--hero) 60%, transparent) 62%, color-mix(in srgb, var(--hero) 40%, transparent) 100%); }
+  .band ol { grid-template-columns: repeat(2, 1fr); gap: 20px 0; padding: 24px 20px; }
+  .band li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .sobre-in, .contacto-in { padding: 44px 20px; }
+  .proyectos { padding: 44px 20px 16px; }
+  .cta-final { padding: 48px 20px; }
+  .cta-caja { grid-template-columns: 1fr; align-items: start; }
+  .foot-in { padding: 20px; }
+}
+
+@media (max-width: 760px) {
+  .top { padding: 0 12px; }
+  .grid, .contacto-list { grid-template-columns: 1fr; }
+  .lede { font-size: 16px; }
+  .hero-perks { display: grid; grid-template-columns: repeat(3, auto); }
+  .hero-perks li { padding: 10px 12px; }
+  .bajar { display: none; }
+  .card h3 { font-size: 20px; }
+}
+@media (max-width: 420px) {
+  .hero-perks { grid-template-columns: 1fr 1fr; }
+  .hero-perks li:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .top, .card, .pantalla video { transition: none; }
+  .punto, .bajar::after { animation: none; }
+  .revela { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Light mode ---------- */
+/* html.ligero (comun/preferencias.js): on slow devices this design drops its
+   costliest effects and keeps its look. */
+/* backdrop-filter re-blurs whatever scrolls under it on every frame. */
+html.ligero .top:not(.over) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); }
+html.ligero .hero-perks { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--hero) 85%, transparent); }
+html.ligero .punto, html.ligero .bajar::after { animation: none; }

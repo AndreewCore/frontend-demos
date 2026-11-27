@@ -1,0 +1,286 @@
+/* J · Profundidad — scroll moves the camera to the back of a tunnel: each
+   section is a layer that comes from afar, stops in front and passes by.
+   Night blue, a grid floor and an electric blue accent. */
+:root {
+  --noche: #070b18; --caja: #0c1226; --tinta: #e8ecf7; --dim: #8b93ad;
+  --azul: #5b9dff; --azul-fuerte: #2f6bff; --linea: rgba(91, 157, 255, .24); --borde: rgba(232, 236, 247, .16);
+  /* Two rows: logo and sections on top, design wheel below. */
+  --head-h: 72px;
+  --display: "Unbounded", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --suave: #c5cbe0; --hondo: #0b1125; --sombra: 0 30px 80px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+  /* Glow and nebula colors: the same in both themes. */
+  --brillo: #5b9dff; --brillo-fuerte: #2f6bff; --brillo-claro: #aac8ff;
+  --nebulosa-a: #5b6eff; --nebulosa-b: #965aff; --nebulosa-c: #2f8cff; --nebulosa-d: #c85adc;
+}
+/* Light: the same tunnel by day, white boxes on very pale blue. */
+:root[data-theme="light"] {
+  --noche: #eef2fb; --caja: #ffffff; --tinta: #0b1330; --dim: #56607e;
+  --azul: #2f6bff; --azul-fuerte: #1f55e0; --linea: rgba(47, 107, 255, .22); --borde: rgba(11, 19, 48, .14);
+  --suave: #3a4566; --hondo: #e6ecf8; --sombra: 0 30px 80px rgba(20, 40, 90, .18);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--noche); color: var(--tinta); font-family: "Manrope", system-ui, sans-serif; line-height: 1.55; }
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+
+/* ---------- Header: floats over the tunnel ---------- */
+.top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: var(--head-h);
+  display: flex; flex-direction: column; justify-content: center; padding: 0 24px;
+  background: linear-gradient(var(--noche) 70%, transparent);
+}
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 48px; }
+.barra .marca-ac { --marca-tam: 38px; }
+.secciones { display: flex; gap: 4px; margin-left: auto; }
+.secciones a {
+  font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  color: var(--dim); padding: 8px 12px; border-radius: 999px;
+}
+.secciones a:hover { color: var(--tinta); }
+.secciones a.on { color: var(--noche); background: var(--azul); }
+.barra [data-prefs] { --p-fg: var(--dim); --p-line: var(--borde); --p-hover-bg: var(--azul); --p-hover-fg: var(--noche); --p-font: var(--mono); }
+[data-rueda] {
+  --r-bg: var(--noche); --r-fg: var(--tinta); --r-muted: var(--dim); --r-acc: var(--azul); --r-line: var(--borde);
+  --r-radius: 999px; --r-font: var(--mono); --r-btn-bg: var(--azul); --r-btn-fg: var(--noche); --r-btn-radius: 999px;
+}
+
+/* ---------- Tunnel ---------- */
+/* One viewport of scroll per layer; profundidad.js sets --n. */
+.tunel { height: calc(var(--n, 9) * 100vh); }
+.fijo {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  perspective: 900px; perspective-origin: 50% 45%;
+}
+
+/* Star field on a canvas: painted by espacio.js. */
+.estrellas { position: absolute; inset: 0; pointer-events: none; }
+.estrellas canvas { display: block; width: 100%; height: 100%; }
+
+/* Nebula: very soft color clouds whose hue shifts along the tunnel, so
+   each layer feels like a different region of space. */
+.nebulosa {
+  position: absolute; inset: -15%; pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 30% at 22% 30%, color-mix(in srgb, var(--nebulosa-a) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 32% 38% at 80% 24%, color-mix(in srgb, var(--nebulosa-b) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 28% at 62% 72%, color-mix(in srgb, var(--nebulosa-c) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 26% 22% at 12% 78%, color-mix(in srgb, var(--nebulosa-d) 9%, transparent), transparent 70%);
+  filter: hue-rotate(calc(var(--p, 0) * 70deg));
+  transform: scale(calc(1 + var(--p, 0) * .35)) rotate(calc(var(--p, 0) * 12deg));
+  animation: respira 18s ease-in-out infinite alternate;
+}
+@keyframes respira { to { opacity: .7; } }
+[data-theme="light"] .nebulosa { opacity: .55; animation: none; }
+
+.suelo {
+  position: absolute; left: -60%; right: -60%; bottom: -8%; height: 70%;
+  transform-origin: 50% 100%; transform: rotateX(80deg);
+  background-image: linear-gradient(var(--linea) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--linea) 1.5px, transparent 1.5px);
+  background-size: 90px 90px;
+  background-position: 0 calc(var(--p, 0) * 8100px);
+  -webkit-mask-image: linear-gradient(to top, #000 5%, transparent 75%);
+          mask-image: linear-gradient(to top, #000 5%, transparent 75%);
+  pointer-events: none;
+}
+.fijo::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 64%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brillo) 45%, transparent) 30%, color-mix(in srgb, var(--brillo-claro) 70%, transparent) 50%, color-mix(in srgb, var(--brillo) 45%, transparent) 70%, transparent);
+  box-shadow: 0 0 18px 2px color-mix(in srgb, var(--brillo) 25%, transparent);
+  opacity: .5;
+}
+
+.capa {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: calc(var(--head-h) + 12px) 5vw 64px;
+  will-change: transform, opacity;
+}
+.caja {
+  position: relative; width: min(1040px, 100%); max-height: 100%; overflow: hidden;
+  display: grid; gap: 18px; padding: clamp(22px, 3.5vw, 44px);
+  background: var(--caja); border: 1px solid var(--borde); border-radius: 18px;
+  box-shadow: var(--sombra), 0 0 0 1px color-mix(in srgb, var(--brillo) 6%, transparent) inset;
+}
+.caja::before {
+  content: attr(data-capa); font: 600 11px var(--mono); letter-spacing: .16em; color: var(--azul); text-transform: uppercase;
+}
+.caja h2 { font: 800 clamp(28px, 4.4vw, 58px) / 1 var(--display); letter-spacing: -.02em; }
+
+/* ---------- Hero ---------- */
+/* No box, but a dark halo: otherwise the next layer reads through the text. */
+.hero {
+  background: radial-gradient(ellipse closest-side, var(--noche) 55%, transparent);
+  border-color: transparent; box-shadow: none; justify-items: center; text-align: center; overflow: visible;
+}
+.hero::before { display: none; }
+.hero h1 { font: 800 clamp(40px, 8.6vw, 132px) / .92 var(--display); letter-spacing: -.035em; text-transform: uppercase; }
+/* Only the last word is blue; the previous ones may sit in their own translation <span>. */
+.hero h1 span:last-child { color: var(--azul); }
+.lede { max-width: 60ch; font-size: clamp(16px, 1.5vw, 19px); color: var(--suave); }
+.remoto { display: grid; gap: 10px; justify-items: center; }
+.etiqueta { font: 600 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.pista { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); animation: flota 2s ease-in-out infinite; }
+@keyframes flota { 50% { transform: translateY(6px); opacity: .5; } }
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li { font: 400 13px var(--mono); padding: 6px 12px; border: 1px solid var(--borde); border-radius: 999px; }
+.chips li.on { border-color: var(--azul); color: var(--azul); }
+.chips li.on::before { content: "● "; }
+.contacto .chips { justify-content: flex-start; }
+
+/* ---------- Buttons ---------- */
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.hero .acciones { justify-content: center; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 999px; background: var(--azul); color: var(--noche);
+  font: 600 14px var(--mono); text-decoration: none; transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px color-mix(in srgb, var(--brillo) 35%, transparent); }
+.btn-lg { font-size: clamp(14px, 1.6vw, 18px); padding: 15px 26px; justify-self: start; overflow-wrap: anywhere; }
+.enlace { font: 600 14px var(--mono); text-decoration: none; color: var(--azul); }
+.enlace:hover { text-decoration: underline; }
+.todos { justify-self: start; margin-top: 4px; color: var(--dim); }
+
+/* ---------- Stack ---------- */
+.caja [data-cinta] {
+  --c-fg: var(--tinta); --c-muted: var(--dim); --c-line: var(--borde); --c-font: var(--mono);
+  margin: 0 calc(-1 * clamp(22px, 3.5vw, 44px));
+}
+/* The dark logos (Rust, Linux…) would vanish on the night blue. */
+.caja .cinta__logo img { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .6)); }
+[data-theme="light"] .caja .cinta__logo img { filter: none; }
+
+/* ---------- Projects ---------- */
+.proyecto { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(18px, 3vw, 36px); }
+.proyecto::before { grid-column: 1 / -1; }
+.texto { display: grid; gap: 14px; align-content: center; min-width: 0; }
+.texto p { color: var(--suave); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tags li { font: 400 12px var(--mono); padding: 4px 10px; border-radius: 6px; background: color-mix(in srgb, var(--brillo) 12%, transparent); color: var(--azul); }
+.media { aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--borde); }
+.media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media.vacio {
+  display: grid; place-items: center;
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--brillo) 7%, transparent) 0 12px, transparent 12px 24px), var(--hondo);
+}
+.media.vacio span { font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+
+/* ---------- GitHub and contact ---------- */
+.grafica { display: block; padding: 18px; border-radius: 12px; background: var(--hondo); border: 1px solid var(--borde); }
+.grafica img { display: block; width: 100%; height: auto; }
+.nota { font: 400 13px var(--mono); color: var(--dim); }
+.contacto p { max-width: 56ch; font-size: clamp(16px, 1.5vw, 19px); color: var(--suave); }
+
+/* ---------- Subpages: facts and contact channels ---------- */
+.pronto { font: 600 12px var(--mono); color: var(--dim); padding: 10px 16px; border: 1px dashed var(--borde); border-radius: 999px; }
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0; }
+.datos div { padding: 16px 18px; border-radius: 12px; background: var(--hondo); border: 1px solid var(--borde); }
+.datos dt { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.datos dd { margin: 6px 0 0; font: 800 clamp(16px, 1.8vw, 22px) / 1.2 var(--display); }
+.canales { list-style: none; margin: 0; padding: 0; }
+.canales li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--borde); }
+.canales span { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.canales a { font: 800 clamp(16px, 2.2vw, 28px) / 1.2 var(--display); text-decoration: none; overflow-wrap: anywhere; }
+.canales a:hover { color: var(--azul); }
+
+/* ---------- Indicators (HUD) ---------- */
+/* Viewfinder corners on the box in front: they mark it as "in focus"
+   without adding text. They live inside the box because it clips what sticks out. */
+.caja:not(.hero)::after {
+  content: ""; position: absolute; inset: 10px; pointer-events: none;
+  --l: 18px; --g: 1.5px; --c: var(--azul);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--g),
+    linear-gradient(var(--c), var(--c)) top left / var(--g) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--g),
+    linear-gradient(var(--c), var(--c)) top right / var(--g) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--g),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--g) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--g),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--g) var(--l);
+  background-repeat: no-repeat;
+  opacity: 0; transform: scale(1.03);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.capa:not([inert]) .caja::after { opacity: .9; transform: none; }
+
+/* Screen frame: four thin corners, like a cockpit viewfinder. */
+.visor { position: absolute; inset: calc(var(--head-h) + 6px) 14px 12px; pointer-events: none; z-index: 4999; opacity: .45; }
+.visor i { position: absolute; width: 22px; height: 22px; border: 0 solid var(--azul); }
+.visor i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.visor i:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.visor i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.visor i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+.hud {
+  position: absolute; left: 24px; bottom: 20px; z-index: 5000;
+  display: flex; gap: 14px; font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.hud { align-items: center; }
+/* Indicator light: shows that the HUD follows the scroll, with no extra text. */
+.hud::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--azul); box-shadow: 0 0 8px var(--azul); animation: piloto 2.4s ease-in-out infinite; }
+@keyframes piloto { 50% { opacity: .35; } }
+.hud-num { color: var(--azul); }
+.hud-nombre { color: var(--dim); }
+.medidor { position: absolute; right: 24px; top: calc(var(--head-h) + 16px); bottom: 24px; width: 3px; border-radius: 3px; background: var(--borde); z-index: 5000; }
+.medidor { width: 2px; }
+.medidor i { display: block; width: 100%; height: calc(var(--p, 0) * 100%); border-radius: 3px; background: var(--azul); box-shadow: 0 0 10px color-mix(in srgb, var(--brillo) 60%, transparent); }
+/* One mark per layer, at the height where that layer is in front: the gauge
+   tells how many sections there are and where each one is. profundidad.js creates them. */
+.medidor b { position: absolute; right: -2px; width: 8px; height: 1px; background: var(--dim); transform: translateY(-50%); transition: width .3s, background-color .3s; }
+.medidor b.on { width: 14px; right: -2px; background: var(--azul); }
+
+.pie {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  padding: 22px 5vw; border-top: 1px solid var(--borde); color: var(--dim); font: 400 12px var(--mono);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  :root { --head-h: 64px; }
+  .visor { display: none; }
+  .top { padding: 0 12px; }
+  .barra { height: 44px; }
+  .barra .marca-ac { --marca-tam: 32px; }
+  .secciones { gap: 0; }
+  .secciones a { padding: 5px 7px; font-size: 10px; letter-spacing: 0; }
+  .barra .prefs { gap: 4px; }
+  .barra .prefs__btn { min-width: 28px; height: 28px; padding: 0 4px; font-size: 10px; }
+  .fijo { perspective: 700px; }
+  .capa { padding: calc(var(--head-h) + 8px) 16px 52px; }
+  .caja { gap: 14px; border-radius: 14px; }
+  .proyecto { grid-template-columns: minmax(0, 1fr); }
+  .media { aspect-ratio: auto; height: 26vh; }
+  /* The floating design wheel spans the width here: the HUD and gauge sit above it. */
+  .hud { left: 16px; bottom: calc(var(--rueda-hueco) + 4px); }
+  .medidor { right: 8px; bottom: var(--rueda-hueco); }
+}
+/* Narrow mobile: logo, sections and language/theme don't fit in one row. The
+   logo already links home, so the "Inicio" link is the one to drop. */
+@media (max-width: 480px) {
+  .secciones a:first-child { display: none; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero .lede { font-size: 15px; }
+  .remoto .etiqueta, .pista { display: none; }
+  .media { height: 20vh; }
+  .texto p { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nebulosa, .hud::before, .pista { animation: none; }
+  .caja::after { transition: none; }
+}
+
+/* ---------- Light mode ---------- */
+/* html.ligero (comun/preferencias.js): on slow devices this design drops its
+   costliest effects and keeps its look. */
+/* The nebula's filter and transform follow --p, repainting a screen and a half on
+   every scroll frame; the floor's grid is repainted the same way. Both hold still. */
+html.ligero .nebulosa { filter: none; transform: none; animation: none; }
+html.ligero .suelo { background-position: 0 0; }
+html.ligero .pista, html.ligero .hud::before { animation: none; }

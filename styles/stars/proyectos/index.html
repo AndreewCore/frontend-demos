@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Design reached from inicio (/): kept out of search results so visitors land on inicio. -->
+  <meta name="robots" content="noindex, follow" />
+  <title data-t="titulo.pagina" data-v-pagina="@nav.proyectos" data-v-diseno="@disenos.stars">Proyectos · Estrellas · AndreewCodes</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="../../../assets/fonts/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../../assets/fonts/unbounded/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../../assets/fonts/jetbrains-mono/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../assets/fonts/unbounded.css" />
+  <link rel="stylesheet" href="../../../assets/fonts/manrope.css" />
+  <link rel="stylesheet" href="../../../assets/fonts/jetbrains-mono.css" />
+  <link rel="stylesheet" href="../../comun/rueda.css?v=7" />
+  <link rel="stylesheet" href="../../comun/marca.css?v=1" />
+  <link rel="stylesheet" href="../../comun/preferencias.css?v=4" />
+  <link rel="stylesheet" href="../estilo.css?v=12" />
+  <script src="../../comun/textos.js?v=4"></script>
+  <script src="../../comun/preferencias.js?v=5"></script>
+  <script src="../../comun/marca.js?v=3"></script>
+</head>
+<body data-raiz="../../">
+
+<header class="top">
+  <div class="barra">
+    <a class="marca-ac" data-marca href="../../../index.html?d=stars" aria-label="Elegir otro diseño" title="Elegir otro diseño" data-ta="aria-label:marca.elegir; title:marca.elegir"></a>
+    <nav class="secciones" aria-label="Secciones" data-ta="aria-label:nav.secciones"><a href="../index.html" data-t="nav.inicio">Inicio</a><a class="on" aria-current="page" href="../proyectos/index.html" data-t="nav.proyectos">Proyectos</a><a href="../contacto/index.html" data-t="nav.contacto">Contacto</a></nav><div data-prefs></div>
+  </div>
+</header>
+
+<main>
+  <!-- Tunnel: one layer per project; profundidad.js brings them closer with the scroll. -->
+  <section class="tunel" data-escena>
+    <div class="fijo">
+      <div class="nebulosa" aria-hidden="true"></div>
+      <div class="estrellas" aria-hidden="true"></div>
+      <div class="suelo" aria-hidden="true"></div>
+
+      <!-- HERO -->
+      <div class="capa" data-nombre="Proyectos" data-ta="data-nombre:nav.proyectos">
+        <div class="caja hero" data-capa="01 · Proyectos" data-ta="data-capa:stars.capa" data-v-num="01" data-v-seccion="@nav.proyectos">
+          <h1><span data-t="proyectos.todos_a">Todos los</span><br /><span data-t="proyectos.todos_b">proyectos</span></h1>
+          <p class="lede" data-t="proyectos.intro">Proyectos personales y académicos. Cada uno enlaza a su versión en vivo y a su código fuente en GitHub.</p>
+          <ul class="chips"><li class="on" data-t="proyectos.n" data-v-n="5">5 proyectos</li><li data-t="estado.n_en_vivo" data-v-n="3">3 en vivo</li></ul>
+          <p class="pista" aria-hidden="true"><span data-t="stars.desliza">Desliza para avanzar</span> <span aria-hidden="true">↓</span></p>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="capa" data-nombre="Cloth to Go">
+        <article class="caja proyecto" data-capa="02 · Proyecto 01 / 05" data-ta="data-capa:proyectos.marca" data-v-num="02" data-v-i="01" data-v-total="05">
+          <div class="media">
+            <video poster="../../../assets/demos/cloth-to-go-poster.jpg?v=2" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de Cloth to Go: la web con el catálogo de prendas y, en la app móvil, filtrar por categoría, añadir al carrito, elegir entrega y pago, confirmar el alquiler, canjear puntos y ajustar tema, tamaño de texto, animaciones y contraste" data-ta="aria-label:proyectos.cloth.demo"><source data-src="../../../assets/demos/cloth-to-go.webm?v=2" type="video/webm" /><source data-src="../../../assets/demos/cloth-to-go.mp4?v=2" type="video/mp4" /></video>
+          </div>
+          <div class="texto">
+            <h2>Cloth to Go</h2>
+            <p data-t="proyectos.cloth.desc">Aplicación y página web para alquiler de ropa con un sistema de puntos de fidelización.</p>
+            <ul class="tags"><li>JavaScript</li><li>CSS</li><li>HTML</li><li>Fastify</li><li>Prisma</li><li>Supabase</li><li>Render</li></ul>
+            <div class="acciones">
+              <a class="btn" href="https://andreewcore.github.io/cloth-to-go/" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a>
+              <a class="enlace" href="https://github.com/AndreewCore/cloth-to-go" rel="noopener">GitHub →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="capa" data-nombre="FoodGestor">
+        <article class="caja proyecto" data-capa="03 · Proyecto 02 / 05" data-ta="data-capa:proyectos.marca" data-v-num="03" data-v-i="02" data-v-total="05">
+          <div class="media">
+            <video poster="../../../assets/demos/foodgestor-poster.jpg?v=3" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de FoodGestor: panel de inicio con alertas de lotes caducados, registro de un desperdicio, listado de productos con su stock, historial de movimientos, reportes, catálogos y cambio de idioma" data-ta="aria-label:proyectos.foodgestor.demo"><source data-src="../../../assets/demos/foodgestor.webm?v=3" type="video/webm" /><source data-src="../../../assets/demos/foodgestor.mp4?v=3" type="video/mp4" /></video>
+          </div>
+          <div class="texto">
+            <h2>FoodGestor</h2>
+            <p data-t="proyectos.foodgestor.desc">Sistema de control de inventario de alimentos para un restaurante mediano, con acceso por roles e ingreso en dos pasos.</p>
+            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Django</li><li>React Native</li><li>SQL</li></ul>
+            <div class="acciones">
+              <a class="btn" href="https://food-gestor-mu.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="capa" data-nombre="Dota 2 Stats">
+        <article class="caja proyecto" data-capa="04 · Proyecto 03 / 05" data-ta="data-capa:proyectos.marca" data-v-num="04" data-v-i="03" data-v-total="05">
+          <div class="media">
+            <video poster="../../../assets/demos/dota-stats-poster.jpg" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de Dota 2 Stats: perfil con porcentaje de victorias, promedios de carrera, héroes más jugados y partidas recientes, y la comparación lado a lado con otro jugador" data-ta="aria-label:proyectos.dota.demo"><source data-src="../../../assets/demos/dota-stats.webm" type="video/webm" /><source data-src="../../../assets/demos/dota-stats.mp4" type="video/mp4" /></video>
+          </div>
+          <div class="texto">
+            <h2>Dota 2 Stats</h2>
+            <p data-t="proyectos.dota.desc">Aplicación web y nativa para consultar estadísticas de Dota 2 mediante Steam ID vía OpenDota API.</p>
+            <ul class="tags"><li>Rust</li><li>HTML</li></ul>
+            <div class="acciones">
+              <a class="btn" href="https://dota-stats-cap.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a>
+              <a class="enlace" href="https://github.com/AndreewCore/Dota-Stats-CLI-APP" rel="noopener">GitHub →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="capa" data-nombre="andreewcodes.dev">
+        <article class="caja proyecto" data-capa="05 · Proyecto 04 / 05" data-ta="data-capa:proyectos.marca" data-v-num="05" data-v-i="04" data-v-total="05">
+          <div class="media vacio" aria-hidden="true"><span data-t="proyectos.gif_pendiente">GIF de demo · por agregar</span></div>
+          <div class="texto">
+            <h2>andreewcodes.dev</h2>
+            <p data-t="proyectos.andreewcodes.desc">Mi sitio oficial: un escritorio acogedor con widgets, logros para visitantes y una cinta de proyectos. HTML, CSS y JS sin compilar.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Cloudflare</li></ul>
+            <div class="acciones">
+              <a class="btn" href="https://andreewcodes.dev" rel="noopener">andreewcodes.dev ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="capa" data-nombre="Ferremas">
+        <article class="caja proyecto" data-capa="06 · Proyecto 05 / 05" data-ta="data-capa:proyectos.marca" data-v-num="06" data-v-i="05" data-v-total="05">
+          <div class="media vacio" aria-hidden="true"><span data-t="proyectos.gif_pendiente">GIF de demo · por agregar</span></div>
+          <div class="texto">
+            <h2>Ferremas</h2>
+            <p data-t="proyectos.ferremas.desc">Página web y sistema de administración de una ferretería, con automatización de imágenes para redes sociales y manejo de inventario.</p>
+            <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>React</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind CSS</li><li>Docker</li><li>Neon</li><li>Cloudflare</li></ul>
+            <div class="acciones">
+              <span class="pronto" data-t="proyectos.enlaces_pronto">Enlaces pronto</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CLOSING -->
+      <div class="capa" data-nombre="Contacto" data-ta="data-nombre:nav.contacto">
+        <div class="caja contacto" data-capa="07 · Contacto" data-ta="data-capa:stars.capa" data-v-num="07" data-v-seccion="@nav.contacto">
+          <h2 data-t="contacto.hablamos">¿Hablamos?</h2>
+          <p data-t="contacto.pitch">¿Buscas a alguien para prácticas o un proyecto de desarrollo web, apps o automatización? Escríbeme y conversamos.</p>
+          <a class="btn btn-lg" href="mailto:inquires@andreewcodes.dev">inquires@andreewcodes.dev</a>
+          <a class="enlace" href="../contacto/index.html"><span data-t="contacto.pagina">Página de contacto</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="hud" aria-hidden="true">
+        <span class="hud-num">01 / 07</span>
+        <span class="hud-nombre" data-t="nav.proyectos">Proyectos</span>
+      </div>
+      <div class="medidor" aria-hidden="true"><i></i></div>
+      <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 AndreewCodes</span>
+  <span data-t="estado.remoto_zona">Disponible para remoto · GMT-5</span>
+</footer>
+
+<nav class="rueda" data-rueda><div class="rueda__pista"></div></nav>
+<script src="../../comun/opciones.js?v=15"></script>
+<script src="../../comun/rueda.js?v=10"></script>
+<script src="../../comun/avance.js?v=3"></script>
+<script src="../profundidad.js?v=4"></script>
+<script src="../espacio.js?v=4"></script>
+  <script src="../../comun/videos.js?v=3"></script>
+</body>
+</html>

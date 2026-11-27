@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Design reached from inicio (/): kept out of search results so visitors land on inicio. -->
+  <meta name="robots" content="noindex, follow" />
+  <title data-t="titulo.inicio" data-v-diseno="@disenos.platformer">AndreewCodes · Plataformero</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="../../assets/fonts/pixelify-sans/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/fonts/press-start-2p.css" />
+  <link rel="stylesheet" href="../../assets/fonts/pixelify-sans.css" />
+  <link rel="stylesheet" href="../comun/rueda.css?v=7" />
+  <link rel="stylesheet" href="../comun/marca.css?v=1" />
+  <link rel="stylesheet" href="../comun/preferencias.css?v=4" />
+  <link rel="stylesheet" href="../comun/cinta.css?v=8" />
+  <link rel="stylesheet" href="estilo.css?v=13" />
+  <script src="../comun/textos.js?v=4"></script>
+  <script src="../comun/preferencias.js?v=5"></script>
+  <script src="../comun/marca.js?v=3"></script>
+</head>
+<body data-raiz="../">
+
+<header class="top">
+  <div class="barra">
+    <a class="marca-ac" data-marca href="../../index.html?d=platformer" aria-label="Elegir otro diseño" title="Elegir otro diseño" data-ta="aria-label:marca.elegir; title:marca.elegir"></a>
+    <nav class="secciones" aria-label="Secciones" data-ta="aria-label:nav.secciones"><a class="on" href="index.html" aria-current="page" data-t="nav.inicio">Inicio</a><a href="proyectos/index.html" data-t="nav.proyectos">Proyectos</a><a href="contacto/index.html" data-t="nav.contacto">Contacto</a></nav><div data-prefs></div>
+  </div>
+</header>
+
+<main>
+  <!-- Carril: vertical scroll moves the level horizontally (carril.js).
+       Each .cuadro is a frame; the .d elements are scenery and aren't read. -->
+  <section class="carril" data-escena>
+    <div class="fijo">
+      <div class="pista">
+
+        <!-- HOME -->
+        <section class="cuadro hero" data-nombre="Inicio" data-ta="data-nombre:nav.inicio">
+          <h1>Andreew<em>Codes</em></h1>
+          <p class="lede" data-t="perfil.lede">Desarrollo web, apps y automatización. Estudiante de Ing. en Computación. Domótica, diseño de software y colaboración.</p>
+          <div class="acciones">
+            <a class="btn" href="mailto:inquires@andreewcodes.dev" data-t="contacto.cta">Contáctame</a>
+            <a class="enlace" href="https://github.com/AndreewCore" rel="noopener">GitHub →</a>
+          </div>
+          <p class="pista-aviso" aria-hidden="true" data-t="platformer.desliza">Desliza ↓ · el carril avanza →</p>
+          <div class="d fila en-aire" style="right:9%; --alto:190px" aria-hidden="true"><svg class="q" viewBox="0 0 16 16"><use href="#s-q"/></svg><svg viewBox="0 0 16 16"><use href="#s-ladrillo"/></svg><svg class="q" viewBox="0 0 16 16"><use href="#s-q"/></svg><svg viewBox="0 0 16 16"><use href="#s-ladrillo"/></svg><svg class="q" viewBox="0 0 16 16"><use href="#s-q"/></svg></div>
+          <svg class="d moneda en-aire" style="right:calc(9% + 99px); --alto:250px" viewBox="0 0 8 14" aria-hidden="true"><use href="#s-moneda"/></svg>
+          <svg class="d arbusto en-suelo" style="right:24%" viewBox="0 0 72 24" aria-hidden="true"><use href="#s-arbusto"/></svg>
+        </section>
+
+        <!-- AVAILABILITY -->
+        <section class="cuadro remoto" data-nombre="Disponibilidad" aria-label="Disponibilidad para trabajo remoto" data-ta="data-nombre:datos.disponibilidad; aria-label:estado.disponibilidad_aria">
+          <div class="panel">
+            <p class="etiqueta" data-t="estado.listo_remoto">Listo para remoto</p>
+            <ul class="grandes">
+              <li class="on" data-t="estado.remoto">Disponible para remoto</li>
+              <li>GMT-5</li>
+              <li data-t="datos.ingles_fluido">Inglés fluido</li>
+            </ul>
+            <ul class="chips">
+              <li data-t="datos.buscando">Buscando prácticas · 2027</li><li data-t="perfil.carrera">Ing. en Computación</li>
+            </ul>
+          </div>
+          <div class="d tubo en-suelo" style="right:0; --alto:112px" aria-hidden="true"></div>
+        </section>
+
+        <!-- STACK -->
+        <section class="cuadro stack" data-nombre="Stack">
+          <div class="panel">
+            <h2>Stack</h2>
+            <div class="cinta" data-cinta aria-label="Lenguajes y herramientas" data-ta="aria-label:stack.lenguajes_herramientas">
+              <div class="cinta__fila"><ul class="cinta__pista" data-bucle="lenguajes" aria-label="Lenguajes" data-ta="aria-label:stack.lenguajes"></ul></div>
+              <div class="cinta__fila cinta__fila--inversa"><ul class="cinta__pista" data-bucle="herramientas" aria-label="Herramientas" data-ta="aria-label:stack.herramientas"></ul></div>
+            </div>
+            <script src="../comun/cinta.js?v=8"></script>
+          </div>
+          <svg class="d arbusto en-suelo" style="left:12%" viewBox="0 0 72 24" aria-hidden="true"><use href="#s-arbusto"/></svg>
+          <svg class="d arbusto en-suelo" style="right:10%" viewBox="0 0 72 24" aria-hidden="true"><use href="#s-arbusto"/></svg>
+        </section>
+
+        <!-- PROJECTS -->
+        <article class="cuadro proyecto" data-nombre="FoodGestor">
+          <div class="panel">
+            <p class="marca" data-t="proyectos.marca" data-v-num="04" data-v-i="01" data-v-total="02">04 · Proyecto 01 / 02</p>
+            <div class="media">
+              <video poster="../../assets/demos/foodgestor-poster.jpg?v=3" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de FoodGestor: panel de inicio con alertas de lotes caducados, registro de un desperdicio, listado de productos con su stock, historial de movimientos, reportes, catálogos y cambio de idioma" data-ta="aria-label:proyectos.foodgestor.demo"><source data-src="../../assets/demos/foodgestor.webm?v=3" type="video/webm" /><source data-src="../../assets/demos/foodgestor.mp4?v=3" type="video/mp4" /></video>
+            </div>
+            <h2>FoodGestor</h2>
+            <p class="desc" data-t="proyectos.foodgestor.desc">Sistema de control de inventario de alimentos para un restaurante mediano, con acceso por roles e ingreso en dos pasos.</p>
+            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Django</li><li>React Native</li><li>SQL</li></ul>
+            <div class="acciones">
+              <a class="btn" href="https://food-gestor-mu.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a>
+            </div>
+          </div>
+          <svg class="d q en-aire" style="right:12%; --alto:260px" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-q"/></svg>
+          <svg class="d moneda en-aire" style="right:calc(12% + 11px); --alto:320px" viewBox="0 0 8 14" aria-hidden="true"><use href="#s-moneda"/></svg>
+          <svg class="d arbusto en-suelo" style="right:6%" viewBox="0 0 72 24" aria-hidden="true"><use href="#s-arbusto"/></svg>
+        </article>
+        <article class="cuadro proyecto" data-nombre="Dota 2 Stats">
+          <div class="panel">
+            <p class="marca" data-t="proyectos.marca" data-v-num="05" data-v-i="02" data-v-total="02">05 · Proyecto 02 / 02</p>
+            <div class="media">
+              <video poster="../../assets/demos/dota-stats-poster.jpg" autoplay muted loop playsinline preload="none" data-perezoso aria-label="Vídeo de Dota 2 Stats: perfil con porcentaje de victorias, promedios de carrera, héroes más jugados y partidas recientes, y la comparación lado a lado con otro jugador" data-ta="aria-label:proyectos.dota.demo"><source data-src="../../assets/demos/dota-stats.webm" type="video/webm" /><source data-src="../../assets/demos/dota-stats.mp4" type="video/mp4" /></video>
+            </div>
+            <h2>Dota 2 Stats</h2>
+            <p class="desc" data-t="proyectos.dota.desc">Aplicación web y nativa para consultar estadísticas de Dota 2 mediante Steam ID vía OpenDota API.</p>
+            <ul class="tags"><li>Rust</li><li>HTML</li></ul>
+            <div class="acciones">
+              <a class="btn" href="https://dota-stats-cap.vercel.app" rel="noopener" data-t="proyectos.ver_en_vivo">Ver en vivo</a>
+              <a class="enlace" href="https://github.com/AndreewCore/Dota-Stats-CLI-APP" rel="noopener">GitHub →</a>
+              <a class="enlace" href="proyectos/index.html"><span data-t="proyectos.ver_todos">Ver todos los proyectos</span> <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="d tubo en-suelo" style="right:4%; --alto:150px" aria-hidden="true"></div>
+        </article>
+
+        <!-- GITHUB ACTIVITY -->
+        <section class="cuadro github" data-nombre="GitHub">
+          <div class="panel" style="width:100%">
+            <h2><span data-t="github.actividad_en">Actividad en</span> <em>GitHub</em></h2>
+            <a class="grafica" href="https://github.com/AndreewCore" rel="noopener" aria-label="Ver el perfil de GitHub de AndreewCodes" data-ta="aria-label:github.ver_perfil">
+              <img src="https://ghchart.rshah.org/c84c0c/AndreewCore" alt="Calendario de contribuciones de GitHub de AndreewCore" loading="lazy" data-ta="alt:github.alt" />
+            </a>
+            <p class="nota" data-t="github.nota">Calendario de Contribuciones en Vivo</p>
+          </div>
+          <div class="d fila en-aire" style="right:8%; --alto:40px" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#s-ladrillo"/></svg><svg class="q" viewBox="0 0 16 16"><use href="#s-q"/></svg><svg viewBox="0 0 16 16"><use href="#s-ladrillo"/></svg></div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="cuadro final" data-nombre="Contacto" data-ta="data-nombre:nav.contacto">
+          <div class="panel">
+            <h2><em data-t="contacto.hablemos">Hablemos</em></h2>
+            <p class="pitch" data-t="contacto.pitch">¿Buscas a alguien para prácticas o un proyecto de desarrollo web, apps o automatización? Escríbeme y conversamos.</p>
+            <a class="btn btn-lg" href="mailto:inquires@andreewcodes.dev">inquires@andreewcodes.dev</a>
+            <ul class="chips" aria-label="Disponibilidad para trabajo remoto" data-ta="aria-label:estado.disponibilidad_aria">
+              <li class="on" data-t="estado.remoto">Disponible para remoto</li><li>GMT-5</li><li data-t="datos.ingles_fluido">Inglés fluido</li>
+            </ul>
+            <a class="enlace" href="https://github.com/AndreewCore" rel="noopener">GitHub →</a>
+          </div>
+          <div class="d meta en-suelo" aria-hidden="true"><svg viewBox="0 0 420 220"><use href="#s-meta"/></svg><svg class="koopa" viewBox="0 0 16 25"><use href="#s-koopa"/></svg></div>
+        </section>
+      </div>
+
+      <div class="tira" aria-hidden="true">
+        <span>AndreewCodes</span>
+        <span class="tira-centro"><span class="tira-actual" data-t="platformer.marcador" data-v-i="01" data-v-total="07" data-v-seccion="@nav.inicio">01 / 07 · Inicio</span><span class="progreso"><i></i></span></span>
+        <span>GMT-5</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 AndreewCodes</span>
+  <span data-t="estado.remoto_zona">Disponible para remoto · GMT-5</span>
+</footer>
+
+<nav class="rueda" data-rueda><div class="rueda__pista"></div></nav>
+<script src="../comun/opciones.js?v=15"></script>
+<script src="../comun/rueda.js?v=10"></script>
+<script src="../comun/avance.js?v=3"></script>
+<script src="carril.js?v=7"></script>
+  <script src="../comun/videos.js?v=3"></script>
+</body>
+</html>

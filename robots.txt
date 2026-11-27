@@ -1,0 +1,4 @@
+# The whole site can be crawled. Only inicio (/) is indexed: the designs under
+# /styles/ and the 404 carry noindex, follow.
+User-agent: *
+Allow: /
